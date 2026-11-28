@@ -279,6 +279,7 @@ body.fvf-on main{max-width:none;padding:0 0 60px}
   document.querySelectorAll('[data-toast]').forEach(function(b){b.onclick=function(){document.getElementById('t2').textContent=b.dataset.toast}});
   var st=document.getElementById('status');
   document.getElementById('connect').onclick=function(){
+    if(!window.isSecureContext){st.textContent='USB connections only work on the secure version of this page. Open it with https:// in the address.';return}
     if(!('serial' in navigator)){st.textContent='Your browser doesn’t support USB connections. Try Chrome or Edge on desktop.';return}
     navigator.serial.requestPort().then(function(){st.textContent='Device connected. The real installer will flash the latest build here.'}).catch(function(){st.textContent='No device selected.'});
   };
