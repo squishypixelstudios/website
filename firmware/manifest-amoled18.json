@@ -1,0 +1,8 @@
+{
+  "name": "Lil Fella (ESP32-S3-Touch-AMOLED-1.8)",
+  "version": "1.0.9",
+  "new_install_prompt_erase": false,
+  "builds": [
+    { "chipFamily": "ESP32-S3", "parts": [ { "path": "lil-fella-v1.0.9-amoled18-merged.bin", "offset": 0 } ] }
+  ]
+}

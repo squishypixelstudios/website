@@ -1,0 +1,8 @@
+{
+  "name": "Lil Fella (ESP32-S3-Touch-LCD-1.83)",
+  "version": "1.0.9",
+  "new_install_prompt_erase": false,
+  "builds": [
+    { "chipFamily": "ESP32-S3", "parts": [ { "path": "lil-fella-v1.0.9-lcd183-merged.bin", "offset": 0 } ] }
+  ]
+}

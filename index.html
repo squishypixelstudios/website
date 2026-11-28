@@ -150,6 +150,7 @@ body.fvf-on main{max-width:none;padding:0 0 60px}
 @media(max-width:480px){.fvf-champs{grid-template-columns:repeat(2,1fr)}.fvf-feats{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.fvf-word.fu,.fvf-seam{animation:none}}
 </style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 </head>
 <body>
 <header>
@@ -245,13 +246,17 @@ body.fvf-on main{max-width:none;padding:0 0 60px}
         <li>Connect your Lil Fella to your computer with a USB-C cable.</li>
         <li>Choose your device model below.</li>
         <li>Press Connect and select the device’s port.</li>
-        <li>Install the latest version and wait for the restart.</li>
+        <li>Choose Install and wait for it to finish. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
       </ol>
       <div class="row" style="margin-top:0">
-        <select id="model"><option selected>ESP32-S3-Touch-LCD-1.83 (Black)</option><option>ESP32-S3-Touch-AMOLED-1.83 (Black)</option><option hidden disabled>ESP32-S3-Touch-AMOLED-2.16 (White)</option></select>
-        <button class="btn primary" id="connect">Connect device</button>
+        <select id="model"><option value="lcd183" selected>ESP32-S3-Touch-LCD-1.83 (Black)</option><option value="amoled18">ESP32-S3-Touch-AMOLED-1.8 (Black)</option><option hidden disabled>ESP32-S3-Touch-AMOLED-2.16 (White)</option></select>
+        <esp-web-install-button id="installer" manifest="firmware/manifest-lcd183.json">
+          <button slot="activate" class="btn primary">Connect device</button>
+          <span slot="unsupported" class="status">Your browser doesn’t support USB connections. Use Chrome or Edge on a desktop or laptop.</span>
+          <span slot="not-allowed" class="status">USB connections only work on the secure version of this page. Open it with https:// in the address.</span>
+        </esp-web-install-button>
       </div>
-      <p class="status" id="status">Works in Chrome or Edge on desktop.</p>
+      <p class="status" id="status">Latest version: v1.0.9 · Works in Chrome or Edge on desktop. If the port doesn’t show up, try another USB-C cable (some only charge).</p>
     </div>
   </section>
 </main>
@@ -277,12 +282,8 @@ body.fvf-on main{max-width:none;padding:0 0 60px}
   document.addEventListener('click',function(){menu.classList.remove('open')});
   menu.querySelectorAll('button').forEach(function(b){b.onclick=function(){menu.classList.remove('open');alert('Link your store page for '+b.dataset.m+' here.')}});
   document.querySelectorAll('[data-toast]').forEach(function(b){b.onclick=function(){document.getElementById('t2').textContent=b.dataset.toast}});
-  var st=document.getElementById('status');
-  document.getElementById('connect').onclick=function(){
-    if(!window.isSecureContext){st.textContent='USB connections only work on the secure version of this page. Open it with https:// in the address.';return}
-    if(!('serial' in navigator)){st.textContent='Your browser doesn’t support USB connections. Try Chrome or Edge on desktop.';return}
-    navigator.serial.requestPort().then(function(){st.textContent='Device connected. The real installer will flash the latest build here.'}).catch(function(){st.textContent='No device selected.'});
-  };
+  var model=document.getElementById('model');
+  model.onchange=function(){document.getElementById('installer').setAttribute('manifest','firmware/manifest-'+model.value+'.json')};
   var sw=document.getElementById('sw');
   function theme(t){document.documentElement.dataset.theme=t;sw.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('sp-theme4',t)}catch(e){}}
   sw.querySelectorAll('button').forEach(function(b){b.onclick=function(){theme(b.dataset.t)}});
