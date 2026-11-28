@@ -262,7 +262,7 @@ body.fvf-on main{max-width:none;padding:0 0 60px}
 </main>
 
 <div class="sw" id="sw">
-  <button data-t="slimecream">Cream</button><button data-t="slimedark">Charcoal</button><button data-t="slimelime">Cream + Lime</button>
+  <button data-t="slimecream">LCD</button><button data-t="slimedark">AMOLED</button>
 </div>
 
 <script>
@@ -287,7 +287,7 @@ body.fvf-on main{max-width:none;padding:0 0 60px}
   var sw=document.getElementById('sw');
   function theme(t){document.documentElement.dataset.theme=t;sw.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('sp-theme4',t)}catch(e){}}
   sw.querySelectorAll('button').forEach(function(b){b.onclick=function(){theme(b.dataset.t)}});
-  var s='slimecream';try{s=localStorage.getItem('sp-theme4')||s}catch(e){}theme(s);
+  var s='slimecream';try{s=localStorage.getItem('sp-theme4')||s}catch(e){}if(s!=='slimedark')s='slimecream';theme(s);
 })();
 </script>
 
