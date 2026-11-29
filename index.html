@@ -24,11 +24,11 @@ nav a small{font-size:.65rem;background:var(--accent2);color:var(--ink);padding:
 .btn.primary{background:var(--accent);color:var(--onaccent);padding:12px 22px;font-size:1rem;box-shadow:var(--shadow)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 .buy{position:relative;display:inline-block}
-.menu{position:absolute;top:calc(100% + 8px);left:0;min-width:270px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:8px;box-shadow:var(--shadow);display:none;z-index:30}
+.menu{position:absolute;top:calc(100% + 8px);right:0;min-width:270px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:8px;box-shadow:var(--shadow);display:none;z-index:30}
 .menu.open{display:block}
-.menu button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:12px 14px;border-radius:14px;cursor:pointer}
-.menu button:hover{background:var(--accent2)}
+.menu .item{padding:12px 14px;color:var(--ink)}
 .menu b{display:block;font-size:.95rem}.menu span{font-size:.78rem;color:var(--mute)}
+.menu .soon{margin:4px 6px 2px;padding:8px 10px;border-radius:12px;background:var(--accent2);font-size:.75rem;text-align:center}
 main{max-width:1000px;margin:0 auto;padding:12px 20px 110px}
 .view{display:none}.view.on{display:block}
 .hero{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;justify-items:center;text-align:center;padding:36px 0}
@@ -41,10 +41,7 @@ h1{font-size:clamp(2rem,8vw,4.2rem);line-height:1.15;margin:.2em 0;letter-spacin
 .screen{aspect-ratio:184/204;border-radius:18px;overflow:hidden;background:#c6c9be}
 .title-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top;image-rendering:pixelated;cursor:pointer}
 .dots{display:flex;justify-content:center;gap:10px;margin-top:18px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
 .card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
-.card h3{margin:.2em 0}.card p{margin:0;color:var(--mute);font-size:.95rem}
-.ico{width:42px;height:42px;border-radius:14px;background:var(--accent);display:block}
 .panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:30px;margin-top:24px;box-shadow:var(--shadow)}
 :is(.card,.panel){background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
@@ -56,7 +53,39 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
 .sw button{font:inherit;font-size:.8rem;font-weight:700;border:0;border-radius:999px;padding:8px 14px;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
 .sw button.on{background:var(--accent);color:var(--onaccent)}
 [data-theme="slimedark"] .btn.primary{box-shadow:0 0 24px rgba(244,241,234,.28)}[data-theme="slimedark"] .device{border-color:#55534b}
-@media(max-width:760px){.hero{text-align:left}.hero .lead{margin-inline:0}.stage{order:-1}.cards{grid-template-columns:1fr}}
+.specs{margin-top:28px}.specs h2{font-size:clamp(1.4rem,4vw,2rem);letter-spacing:.05em;margin:0 0 6px;text-align:center}
+.specs>.lead{max-width:60ch;margin:0 auto 20px;text-align:center;font-size:1rem}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.card h3{margin:0 0 12px}.card h3 small{font-size:.65rem;background:var(--accent2);padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.card dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:10px 18px}
+.card dt{color:var(--mute);font-size:.85rem}.card dd{margin:0;font-size:.95rem;overflow-wrap:anywhere}
+.card dd a{color:var(--ink)}
+/* ===== phones ===== */
+@media(max-width:760px){
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 14px;align-items:center}
+ .logo{font-size:.8rem;margin-right:0;min-width:0;line-height:1.2}
+ .logo i{width:18px;height:18px;border-radius:6px;flex:none}
+ .buy{grid-column:2;grid-row:1}
+ .btn.primary#buyBtn{padding:9px 14px;font-size:.72rem;white-space:nowrap}
+ .buy-long{display:none}
+ .menu{min-width:0;width:min(280px,calc(100vw - 28px))}
+ nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px;padding:4px;border-radius:16px;flex-wrap:nowrap}
+ nav a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;text-align:center;font-size:.62rem;line-height:1.25;padding:8px 4px;border-radius:12px;min-height:44px}
+ nav a small{margin-left:0;font-size:.52rem;padding:1px 6px}
+ main{padding:8px 14px 28px}
+ .hero{padding:20px 0;gap:22px}
+ .stage{order:-1}
+ .device{padding:20px;border-radius:38px}
+ .panel{padding:20px}
+ .sw{position:static;transform:none;width:fit-content;margin:0 auto calc(24px + env(safe-area-inset-bottom,0px));box-shadow:none}
+ .sw button{font-size:.68rem;padding:10px 12px}
+ select{max-width:100%;font-size:.72rem}
+ .steps li{align-items:flex-start}
+ .models{grid-template-columns:1fr}
+ .card{padding:18px}
+ .card dl{grid-template-columns:1fr;gap:2px}
+ .card dd{margin-bottom:10px}
+}
 </style>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 </head>
@@ -69,10 +98,11 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
     <a href="#update" data-v="update">Update device</a>
   </nav>
   <div class="buy">
-    <button class="btn primary" id="buyBtn">Buy Lil Fella ▾</button>
+    <button class="btn primary" id="buyBtn">Buy<span class="buy-long"> Lil Fella</span> ▾</button>
     <div class="menu" id="menu">
-      <button data-m="ESP32-S3-Touch-AMOLED-2.16"><b>ESP32-S3-Touch-AMOLED-2.16</b><span>2.16″ AMOLED touchscreen version</span></button>
-      <button data-m="ESP32-S3-Touch-LCD-1.83"><b>ESP32-S3-Touch-LCD-1.83</b><span>1.83″ LCD touchscreen version</span></button>
+      <div class="item"><b>ESP32-S3-Touch-LCD-1.83</b><span>1.83″ LCD touchscreen version</span></div>
+      <div class="item"><b>ESP32-S3-Touch-AMOLED-1.8</b><span>1.8″ AMOLED touchscreen version</span></div>
+      <div class="soon">Store coming soon</div>
     </div>
   </div>
 </header>
@@ -93,10 +123,27 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
         <canvas class="title-shot" id="titleScreen" width="184" height="224" role="img" aria-label="Lil Fella intro screen: the title drops in while the Lil Fellas parade past"></canvas>
       </div><div class="dots"><i></i><i></i><i></i></div></div></div>
     </div>
-    <div class="cards">
-      <div class="card"><span class="ico"></span><h3>Touch to play</h3><p>Tap, pet and interact right on the touchscreen.</p></div>
-      <div class="card"><span class="ico"></span><h3>Open source</h3><p>Browse and tinker with the software on GitHub.</p></div>
-      <div class="card"><span class="ico"></span><h3>Always improving</h3><p>Plug in over USB to grab new updates anytime.</p></div>
+    <div class="specs">
+      <h2>The device</h2>
+      <p class="lead">A pocket-sized touchscreen pet. Everything is touch to play: tap the icons to feed, play, clean and more. Two buttons, PWR and BOOT, turn the screen on and off.</p>
+      <div class="models">
+        <div class="card"><h3>LCD model <small>Black</small></h3>
+          <dl><dt>Screen</dt><dd>1.83″ IPS LCD touchscreen</dd><dt>Resolution</dt><dd>240 × 284</dd><dt>Board</dt><dd>ESP32-S3-Touch-LCD-1.83</dd></dl></div>
+        <div class="card"><h3>AMOLED model <small>Black</small></h3>
+          <dl><dt>Screen</dt><dd>1.8″ AMOLED touchscreen</dd><dt>Resolution</dt><dd>368 × 448</dd><dt>Board</dt><dd>ESP32-S3-Touch-AMOLED-1.8</dd></dl></div>
+      </div>
+      <div class="card">
+        <h3>Both models</h3>
+        <dl>
+          <dt>Game screen</dt><dd>About 29 × 35 mm, in four shades of grey</dd>
+          <dt>Controls</dt><dd>Touchscreen for play. PWR and BOOT buttons turn the screen on and off</dd>
+          <dt>Auto off</dt><dd>Screen turns off after 5 seconds to 1 minute untouched, or never. Your choice</dd>
+          <dt>Chip</dt><dd>ESP32-S3 with 16 MB storage and 8 MB memory</dd>
+          <dt>Clock</dt><dd>Built in, so your pet keeps its own bedtime</dd>
+          <dt>Power</dt><dd>Battery, with the charge level shown in the game. USB-C for charging and updates</dd>
+          <dt>Software</dt><dd>Open source. <a href="https://github.com/SquishyPixelStudios/lilfella" target="_blank" rel="noopener">Browse and tinker on GitHub</a></dd>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -112,7 +159,7 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
         <li>Choose Install and wait for it to finish. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
       </ol>
       <div class="row" style="margin-top:0">
-        <select id="model"><option value="lcd183" selected>ESP32-S3-Touch-LCD-1.83 (Black)</option><option value="amoled18">ESP32-S3-Touch-AMOLED-1.8 (Black)</option><option hidden disabled>ESP32-S3-Touch-AMOLED-2.16 (White)</option></select>
+        <select id="model"><option value="lcd183" selected>ESP32-S3-Touch-LCD-1.83 (Black)</option><option value="amoled18">ESP32-S3-Touch-AMOLED-1.8 (Black)</option></select>
         <esp-web-install-button id="installer" manifest="firmware/manifest-lcd183.json">
           <button slot="activate" class="btn primary">Connect device</button>
           <span slot="unsupported" class="status">Your browser doesn’t support USB connections. Use Chrome or Edge on a desktop or laptop.</span>
@@ -142,7 +189,6 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
   var menu=document.getElementById('menu');
   document.getElementById('buyBtn').onclick=function(e){e.stopPropagation();menu.classList.toggle('open')};
   document.addEventListener('click',function(){menu.classList.remove('open')});
-  menu.querySelectorAll('button').forEach(function(b){b.onclick=function(){menu.classList.remove('open');alert('Link your store page for '+b.dataset.m+' here.')}});
   var model=document.getElementById('model');
   model.onchange=function(){document.getElementById('installer').setAttribute('manifest','firmware/manifest-'+model.value+'.json')};
   var sw=document.getElementById('sw');
