@@ -1,0 +1,19 @@
+Copyright (c) 2026 Squishy Pixel Studios. All rights reserved.
+
+This repository holds the source of squishypixelstudios.com, including its
+pages, artwork, characters, text, and the Lil Fella firmware builds.
+
+The code is public so it can be viewed. No license is granted to copy,
+modify, distribute, host, or reuse any part of it, in whole or in part,
+without prior written permission from Squishy Pixel Studios.
+
+"Squishy Pixel Studios", "Lil Fella", and the Lil Fella characters are
+names and designs of Squishy Pixel Studios and may not be used to present
+another site, product, or service as ours.
+
+Third-party components included in this repository or in the firmware
+builds (for example, Espressif ESP-IDF libraries and web fonts) remain
+under their own licenses.
+
+For permission requests, contact Squishy Pixel Studios via
+https://squishypixelstudios.com.
