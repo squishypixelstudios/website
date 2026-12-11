@@ -246,7 +246,7 @@ main{padding-bottom:28px}
 <script src="play/lilfella-wasm.js"></script>
 <script>
 // The live game on the home page: the same firmware core and save as the Play page.
-// It follows the LCD / AMOLED switch: the game runs as that device, on that device's screen (LCD, or NIGHT on the AMOLED).
+// It follows the LCD / AMOLED switch: the game runs as that device, on that device's screen (LCD, or the dark AMOLED screen on the AMOLED).
 (async function(){
   var cv=document.getElementById('game');if(!cv||typeof WASM_B64==='undefined')return;
   var bytes=Uint8Array.from(atob(WASM_B64),function(c){return c.charCodeAt(0)});
