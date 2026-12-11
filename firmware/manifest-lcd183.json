@@ -1,14 +1,14 @@
 {
   "name": "Lil Fella (ESP32-S3-Touch-LCD-1.83)",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
-        { "path": "lil-fella-v1.1.5-lcd183-bootloader.bin", "offset": 0 },
-        { "path": "lil-fella-v1.1.5-lcd183-partitions.bin", "offset": 32768 },
-        { "path": "lil-fella-v1.1.5-lcd183-boot_app0.bin", "offset": 57344 },
-        { "path": "lil-fella-v1.1.5-lcd183-app.bin", "offset": 65536 }
+        { "path": "lil-fella-v1.1.6-lcd183-bootloader.bin", "offset": 0 },
+        { "path": "lil-fella-v1.1.6-lcd183-partitions.bin", "offset": 32768 },
+        { "path": "lil-fella-v1.1.6-lcd183-boot_app0.bin", "offset": 57344 },
+        { "path": "lil-fella-v1.1.6-lcd183-app.bin", "offset": 65536 }
       ]
     }
   ]
