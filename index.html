@@ -122,7 +122,6 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
 main{padding-bottom:28px}
 @media(max-width:760px){.site-foot{padding:18px 14px calc(22px + env(safe-area-inset-bottom,0px))}}
 </style>
-<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
 </head>
 <body>
 <header>
@@ -212,17 +211,14 @@ main{padding-bottom:28px}
       <ol class="steps">
         <li>Connect your Lil Fella to your computer with a data-enabled USB-C cable (not included). A charge-only cable won’t work.</li>
         <li>Choose your device model below.</li>
-        <li>Press Connect and select the device’s port.</li>
-        <li>Choose Install and wait for it to finish. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
+        <li>Press Update device and select the device’s port.</li>
+        <li>Wait for it to finish, and keep the cable plugged in until it does. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
       </ol>
       <div class="row" style="margin-top:0">
         <select id="model"><option value="lcd183" selected>ESP32-S3-Touch-LCD-1.83 (Black)</option><option value="amoled18">ESP32-S3-Touch-AMOLED-1.8 (Black)</option></select>
-        <esp-web-install-button id="installer" manifest="firmware/manifest-lcd183.json">
-          <button slot="activate" class="btn primary">Connect device</button>
-          <span slot="unsupported" class="status">Your browser doesn’t support USB connections. Use Chrome or Edge on a desktop or laptop.</span>
-          <span slot="not-allowed" class="status">USB connections only work on the secure version of this page. Open it with https:// in the address.</span>
-        </esp-web-install-button>
+        <button class="btn primary" id="installBtn">Update device</button>
       </div>
+      <p class="status" id="flashMsg" role="status"></p>
       <p class="status">Latest version: v1.1.5 · Works in Chrome or Edge on desktop. The USB-C cable is not included and must be data-enabled: if the port doesn’t show up, try another cable (some only charge).</p>
     </div>
   </section>
@@ -271,8 +267,50 @@ main{padding-bottom:28px}
       .then(function(){inp.value='';msg.textContent='Thanks! We’ll email you when we have more.'})
       .catch(function(){msg.innerHTML='That didn’t go through. Please email <a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a> instead.'})
       .then(function(){clearTimeout(giveUp);btn.disabled=false})};
-  var model=document.getElementById('model');
-  model.onchange=function(){document.getElementById('installer').setAttribute('manifest','firmware/manifest-'+model.value+'.json')};
+  /* The updater. It writes only the files listed in firmware/manifest-<model>.json, each at its own address, and never
+     erases the device: the pet's save sits at 0x9000-0xE000 and nothing here may touch it (checked below). */
+  var model=document.getElementById('model'),inst=document.getElementById('installBtn'),fmsg=document.getElementById('flashMsg');
+  var SAVE_FROM=0x9000,SAVE_TO=0xE000;
+  function say(t){fmsg.textContent=t}
+  if(!('serial' in navigator)){inst.disabled=true;say(window.isSecureContext?'Your browser doesn’t support USB connections. Use Chrome or Edge on a desktop or laptop.':'USB connections only work on the secure version of this page. Open it with https:// in the address.')}
+  inst.onclick=async function(){
+    var port;try{port=await navigator.serial.requestPort()}catch(e){return}/* no port picked */
+    inst.disabled=model.disabled=true;
+    var transport=null,loader=null,done=false,man=null;
+    try{
+      /* everything is downloaded before the device is touched */
+      say('Downloading the update…');
+      var base='firmware/',r=await fetch(base+'manifest-'+model.value+'.json',{cache:'no-cache'});
+      if(!r.ok)throw new Error('The update couldn’t be downloaded. Check your internet connection and try again.');
+      man=await r.json();
+      var build=man.builds.filter(function(b){return b.chipFamily==='ESP32-S3'})[0];
+      var files=await Promise.all(build.parts.map(async function(p){
+        var f=await fetch(base+p.path,{cache:'no-cache'});
+        if(!f.ok)throw new Error('The update couldn’t be downloaded. Check your internet connection and try again.');
+        return {data:new Uint8Array(await f.arrayBuffer()),address:p.offset}}));
+      var total=0;files.forEach(function(f){total+=f.data.length;
+        if(f.address<SAVE_TO&&f.address+f.data.length>SAVE_FROM)throw new Error('This update is put together wrongly and would overwrite your pet’s save, so it was not installed. Please let us know.')});
+      var m=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');
+      say('Connecting to your Lil Fella…');
+      transport=new m.Transport(port);
+      loader=new m.ESPLoader({transport:transport,baudrate:115200,enableTracing:false});
+      try{await loader.main();await loader.flashId()}
+      catch(e){console.error(e);throw new Error('Couldn’t reach the device. Unplug it, plug it back in and try again. If it still fails, hold the BOOT button while you press Update device.')}
+      if(loader.chip.CHIP_NAME!=='ESP32-S3')throw new Error('That device isn’t a Lil Fella ('+loader.chip.CHIP_NAME+'). Nothing was changed.');
+      var before=0;
+      await loader.writeFlash({fileArray:files,flashSize:'keep',flashMode:'keep',flashFreq:'keep',eraseAll:false,compress:true,
+        reportProgress:function(i,written,of){var part=written/of*files[i].data.length;
+          say('Installing v'+man.version+': '+Math.floor((before+part)/total*100)+'%. Keep the cable plugged in.');
+          if(written===of)before+=files[i].data.length}});
+      done=true;
+    }catch(e){console.error(e);say(e&&e.message?e.message:'The update didn’t finish. Unplug the device, plug it back in and try again.')}
+    /* restart the device, whether it worked or not */
+    if(loader){try{await transport.setRTS(true);await new Promise(function(ok){setTimeout(ok,100)});await loader.after()}catch(e){}}
+    if(transport){try{await transport.disconnect()}catch(e){}}
+    else{try{await port.close()}catch(e){}}
+    if(done)say('All done! Your Lil Fella is restarting on v'+man.version+', with your pet as you left it.');
+    inst.disabled=model.disabled=false;
+  };
   var sw=document.getElementById('sw');
   function theme(t){document.documentElement.dataset.theme=t;sw.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('sp-theme4',t)}catch(e){}if(window.lfBoard)window.lfBoard(t==='slimedark')}
   sw.querySelectorAll('button').forEach(function(b){b.onclick=function(){theme(b.dataset.t)}});
