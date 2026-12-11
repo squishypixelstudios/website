@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- © 2026 Squishy Pixel Studios. All Rights Reserved. -->
+<html lang="en" data-theme="slimecream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to play Lil Fella · Squishy Pixel Studios</title>
+<meta name="claude:search" content="Instructions page for Lil Fella, a pixel-art pocket pet: what each on-screen icon means, how the PWR and BOOT buttons work, and how to feed, clean and care for your fella, with screenshots of the game screens. A how-to-play guide or manual.">
+<meta name="description" content="Instructions for Lil Fella: every icon, the PWR and BOOT buttons, and how to look after your fella.">
+<meta name="copyright" content="© 2026 Squishy Pixel Studios. All Rights Reserved.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<script>try{if(localStorage.getItem('sp-theme4')==='slimedark')document.documentElement.dataset.theme='slimedark'}catch(e){}</script>
+<style>
+:root{--bg:#f4f1ea;--surface:#faf8f2;--ink:#222;--mute:#625f56;--line:#e0dccf;--chip:#e9e5da;--lcd:#c6c9be;--lcdink:#1e211c;--pix:"Silkscreen",ui-monospace,monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme="slimedark"]{--bg:#161614;--surface:#201f1c;--ink:#f4f1ea;--mute:#b3b0a4;--line:#34332d;--chip:#2c2b27;--lcd:#0b0c0b;--lcdink:#d9dccf}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.top a{font-family:var(--pix);font-size:.8rem;text-decoration:none;padding:10px 4px}
+.top a.play{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px}
+h1,h2,h3,.pixel{font-family:var(--pix);font-weight:700;letter-spacing:.03em;line-height:1.25}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:36px 0 8px}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 22px;max-width:60ch}
+h2{font-size:1.35rem;margin:54px 0 14px;padding-top:6px}
+h3{font-size:1rem;margin:28px 0 8px}
+p,li{max-width:68ch}
+.toc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 10px}
+.toc a{display:block;font-family:var(--pix);font-size:.72rem;text-decoration:none;background:var(--chip);border-radius:999px;padding:9px 13px}
+.toc a:hover{background:var(--line)}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.note{border-left:0;background:var(--chip)}
+.note strong{font-family:var(--pix);font-size:.85rem;display:block;margin-bottom:4px}
+ol.steps{padding-left:1.3em} ol.steps li{margin:8px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-family:var(--pix);font-size:.75rem;color:var(--mute);font-weight:400}
+tbody th{font-family:var(--pix);font-size:.85rem;white-space:nowrap}
+.icell{width:52px} .ico{width:32px;height:32px;display:block}
+.px,.ico,.blob{image-rendering:pixelated}
+code,kbd,.k{font-family:var(--pix);font-size:.8em;background:var(--chip);border-radius:6px;padding:1px 6px}
+/* the device diagram */
+.diagram{display:flex;justify-content:center;margin:24px 0 8px}
+.dev{position:relative;width:min(330px,78vw);background:var(--surface);border:2px solid var(--ink);border-radius:34px;padding:18px 16px}
+.dev ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.dev li{display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--pix);font-size:.6rem;line-height:1.1}
+.dev li .ico{width:28px;height:28px}
+.dev .bot li{flex-direction:column-reverse}
+.lcd{background:var(--lcd);color:var(--lcdink);border-radius:10px;margin:12px 0;aspect-ratio:40/28;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6% 0 7%;position:relative}
+.lcd .blob{width:22%;height:auto}
+.lcd small{position:absolute;top:8%;font-family:var(--pix);font-size:.62rem;opacity:.75}
+.side{position:absolute;right:-8px;width:8px;border-radius:0 4px 4px 0;background:var(--ink)}
+.side.pwr{top:30%;height:34px} .side.boot{top:52%;height:26px}
+.side span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:var(--pix);font-size:.65rem;white-space:nowrap}
+.cap{text-align:center;color:var(--mute);font-size:.9rem;margin:6px 0 0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btns .card{margin:0} .btns h3{margin-top:0}
+.pill{display:inline-block;font-family:var(--pix);font-size:.8rem;border:2px solid var(--ink);border-radius:8px;padding:2px 10px;margin-bottom:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:14px 0}
+.shots figure{margin:0} .shots figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
+.shot img{width:100%;height:auto;border-radius:8px;display:block;image-rendering:pixelated}
+.shots{max-width:720px} @media(max-width:640px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.help{display:flex;gap:12px;flex-wrap:wrap}
+.help a{font-family:var(--pix);font-size:.8rem;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--mute);font-size:.8rem}
+@media(max-width:640px){body{font-size:16px} .btns{grid-template-columns:1fr} th,td{padding:9px 8px} tbody th{white-space:normal} .dev{margin-right:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site">
+  <a href="../index.html">← Squishy Pixel Studios</a>
+  <a class="play" href="../index.html#store" title="Store coming soon">Buy Lil Fella</a><!-- STORE PLACEHOLDER: swap for the real store URL -->
+</nav>
+
+<main>
+<h1>How to play Lil Fella</h1>
+<p class="lead">Everything on the device and what it does, and how to keep your fella fed, happy and healthy.</p>
+
+<ul class="toc" aria-label="On this page">
+  <li><a href="#start">Getting started</a></li>
+  <li><a href="#device">The device</a></li>
+  <li><a href="#buttons">PWR and BOOT</a></li>
+  <li><a href="#touch">Taps and holds</a></li>
+  <li><a href="#first-hour">The first hour</a></li>
+  <li><a href="#care">Looking after them</a></li>
+  <li><a href="#sleep">Sleep and the light</a></li>
+  <li><a href="#sick">Sickness</a></li>
+  <li><a href="#grow">Growing up</a></li>
+  <li><a href="#games">Games</a></li>
+  <li><a href="#explore">Exploring and gifts</a></li>
+  <li><a href="#lock">Lock</a></li>
+  <li><a href="#settings">Settings</a></li>
+  <li><a href="#battery">Battery</a></li>
+  <li><a href="#endings">Endings</a></li>
+  <li><a href="#browser">In the browser</a></li>
+  <li><a href="#help">Help</a></li>
+</ul>
+
+<h2 id="start">Getting started</h2>
+<ol class="steps">
+  <li><strong>Tap the title screen</strong> to begin.</li>
+  <li><strong>Set the clock.</strong> It matters: your fella goes to bed and wakes up by it.</li>
+  <li><strong>Name your fella.</strong> Type up to 10 letters, or tap <span class="k">Random name</span>, then tap <span class="k">Let’s goo!</span></li>
+  <li><strong>Squeeze the dropper.</strong> Tap the screen once. A drop of goo falls, splats, and becomes your <strong>Lil Blob</strong>.</li>
+</ol>
+<div class="shots"><figure><span class="shot"><img src="img/dropper.png" width="336" height="240" alt="The dropper, with PUSH under it" loading="lazy"></span><figcaption>Tap to squeeze the dropper.</figcaption></figure></div>
+
+<h2 id="device">The device</h2>
+<p>Your fella lives on the little dot screen in the middle. Eight icons sit around it, four along the top and four along the bottom. Two buttons sit on the side.</p>
+<div class="diagram">
+  <div class="dev" role="img" aria-label="Diagram of the device: Feed, Light, Play and Clean along the top, the screen in the middle, Meter, Medicine, Lock and Attention along the bottom, and the PWR and BOOT buttons on the side">
+    <ul class="topr" aria-hidden="true"><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h5v1h-5zM14 1h1v1h-1zM3 2h2v1h-2zM10 2h1v1h-1zM13 2h2v1h-2zM2 3h1v1h-1zM5 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM3 5h2v1h-2zM10 5h2v1h-2zM13 5h2v1h-2zM5 6h5v1h-5zM14 6h1v1h-1zM0 8h16v1h-16zM0 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h10v1h-10z" fill="currentColor"></path></svg><span>Feed</span></li><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h4v1h-4zM4 1h2v1h-2zM10 1h2v1h-2zM3 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM7 5h2v1h-2zM13 5h1v1h-1zM3 6h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM4 7h1v1h-1zM7 7h2v1h-2zM11 7h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM5 9h6v1h-6zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h6v1h-6zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h4v1h-4z" fill="currentColor"></path></svg><span>Light</span></li><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h4v1h-4zM4 1h2v1h-2zM7 1h1v1h-1zM10 1h2v1h-2zM3 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h2v1h-2zM5 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM13 7h2v1h-2zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM4 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM6 13h4v1h-4zM11 13h1v1h-1zM12 14h1v1h-1zM13 15h2v1h-2z" fill="currentColor"></path></svg><span>Play</span></li><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h3v1h-3zM2 1h1v1h-1zM6 1h1v1h-1zM10 1h3v1h-3zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM10 4h3v1h-3zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3zM12 6h2v1h-2zM11 7h1v1h-1zM14 7h1v1h-1zM12 8h2v1h-2zM1 9h14v1h-14zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM1 13h14v1h-14z" fill="currentColor"></path></svg><span>Clean</span></li></ul>
+    <div class="lcd" aria-hidden="true"><small>the screen</small><svg class="blob" viewBox="0 0 11 7" role="img" aria-label="A Lil Blob on the screen" shape-rendering="crispEdges"><path d="M3 0h1v1h-1zM7 0h1v1h-1zM2 1h1v1h-1zM4 1h3v1h-3zM8 1h1v1h-1zM1 2h1v1h-1zM9 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h2v1h-2zM0 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h7v1h-7z" fill="currentColor"></path></svg></div>
+    <ul class="bot" aria-hidden="true"><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 0h2v1h-2zM7 1h2v1h-2zM1 2h14v1h-14zM1 3h1v1h-1zM8 3h1v1h-1zM14 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM0 8h5v1h-5zM8 8h1v1h-1zM11 8h5v1h-5zM1 9h3v1h-3zM8 9h1v1h-1zM12 9h3v1h-3zM8 10h1v1h-1zM8 11h1v1h-1zM6 12h4v1h-4zM4 13h8v1h-8z" fill="currentColor"></path></svg><span>Meter</span></li><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h6v1h-6zM5 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM1 5h5v1h-5zM10 5h5v1h-5zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h5v1h-5zM10 10h5v1h-5zM5 11h1v1h-1zM10 11h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM5 14h6v1h-6z" fill="currentColor"></path></svg><span>Medicine</span></li><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 2h6v1h-6zM4 3h2v1h-2zM10 3h2v1h-2zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM2 6h12v1h-12zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM2 9h1v1h-1zM7 9h2v1h-2zM13 9h1v1h-1zM2 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12z" fill="currentColor"></path></svg><span>Lock</span></li><li><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h4v1h-4zM14 1h1v1h-1zM3 2h2v1h-2zM9 2h2v1h-2zM14 2h1v1h-1zM2 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM6 7h2v1h-2zM11 7h1v1h-1zM14 7h1v1h-1zM3 8h8v1h-8z" fill="currentColor"></path></svg><span>Attention</span></li></ul>
+    <span class="side pwr" aria-hidden="true"><span>PWR</span></span>
+    <span class="side boot" aria-hidden="true"><span>BOOT</span></span>
+  </div>
+</div>
+<p class="cap">Icons are faint until they’re in use or lit up.</p>
+
+<h3>The eight icons</h3>
+<table>
+  <thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Icon</span></th><th scope="col">Name</th><th scope="col">What it does</th></tr></thead>
+  <tbody><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h5v1h-5zM14 1h1v1h-1zM3 2h2v1h-2zM10 2h1v1h-1zM13 2h2v1h-2zM2 3h1v1h-1zM5 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM3 5h2v1h-2zM10 5h2v1h-2zM13 5h2v1h-2zM5 6h5v1h-5zM14 6h1v1h-1zM0 8h16v1h-16zM0 9h1v1h-1zM15 9h1v1h-1zM1 10h1v1h-1zM14 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM3 12h10v1h-10z" fill="currentColor"></path></svg></td><th scope="row">Feed</th><td>Serves a meal. A fella who is completely full says no.</td></tr><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h4v1h-4zM4 1h2v1h-2zM10 1h2v1h-2zM3 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM7 5h2v1h-2zM13 5h1v1h-1zM3 6h1v1h-1zM7 6h2v1h-2zM12 6h1v1h-1zM4 7h1v1h-1zM7 7h2v1h-2zM11 7h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM5 9h6v1h-6zM5 10h1v1h-1zM10 10h1v1h-1zM5 11h6v1h-6zM5 12h1v1h-1zM10 12h1v1h-1zM6 13h4v1h-4z" fill="currentColor"></path></svg></td><th scope="row">Light</th><td>A switch: tap to turn the light off or on. Turn it off when your fella falls asleep.</td></tr><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M6 0h4v1h-4zM4 1h2v1h-2zM7 1h1v1h-1zM10 1h2v1h-2zM3 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h2v1h-2zM5 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM13 7h2v1h-2zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM4 12h2v1h-2zM8 12h1v1h-1zM10 12h2v1h-2zM6 13h4v1h-4zM11 13h1v1h-1zM12 14h1v1h-1zM13 15h2v1h-2z" fill="currentColor"></path></svg></td><th scope="row">Play</th><td>Opens the games: MOVE, JUMP, YEET and POP. Playing makes your fella happier.</td></tr><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 0h3v1h-3zM2 1h1v1h-1zM6 1h1v1h-1zM10 1h3v1h-3zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM13 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM10 4h3v1h-3zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h3v1h-3zM12 6h2v1h-2zM11 7h1v1h-1zM14 7h1v1h-1zM12 8h2v1h-2zM1 9h14v1h-14zM0 10h1v1h-1zM15 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1zM15 11h1v1h-1zM0 12h1v1h-1zM15 12h1v1h-1zM1 13h14v1h-14z" fill="currentColor"></path></svg></td><th scope="row">Clean</th><td>Opens the clean-up. Rub your finger back and forth over the poop to scrub it away.</td></tr><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M7 0h2v1h-2zM7 1h2v1h-2zM1 2h14v1h-14zM1 3h1v1h-1zM8 3h1v1h-1zM14 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM8 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM0 6h1v1h-1zM3 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM3 7h1v1h-1zM8 7h1v1h-1zM12 7h1v1h-1zM0 8h5v1h-5zM8 8h1v1h-1zM11 8h5v1h-5zM1 9h3v1h-3zM8 9h1v1h-1zM12 9h3v1h-3zM8 10h1v1h-1zM8 11h1v1h-1zM6 12h4v1h-4zM4 13h8v1h-8z" fill="currentColor"></path></svg></td><th scope="row">Meter</th><td>Your fella’s stats: name, age, battery, then hunger, happiness and trust. Tap the screen to flip through the pages.</td></tr><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h6v1h-6zM5 2h1v1h-1zM10 2h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM1 5h5v1h-5zM10 5h5v1h-5zM1 6h1v1h-1zM14 6h1v1h-1zM1 7h1v1h-1zM14 7h1v1h-1zM1 8h1v1h-1zM14 8h1v1h-1zM1 9h1v1h-1zM14 9h1v1h-1zM1 10h5v1h-5zM10 10h5v1h-5zM5 11h1v1h-1zM10 11h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM5 14h6v1h-6z" fill="currentColor"></path></svg></td><th scope="row">Medicine</th><td>One dose cures one sickness. Refused if your fella isn’t sick.</td></tr><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 2h6v1h-6zM4 3h2v1h-2zM10 3h2v1h-2zM4 4h1v1h-1zM11 4h1v1h-1zM4 5h1v1h-1zM11 5h1v1h-1zM2 6h12v1h-12zM2 7h1v1h-1zM13 7h1v1h-1zM2 8h1v1h-1zM7 8h2v1h-2zM13 8h1v1h-1zM2 9h1v1h-1zM7 9h2v1h-2zM13 9h1v1h-1zM2 10h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM13 11h1v1h-1zM2 12h12v1h-12z" fill="currentColor"></path></svg></td><th scope="row">Lock</th><td>Freezes your fella in time: no growing up and no dying. Tap it again to unlock.</td></tr><tr><td class="icell"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M5 1h4v1h-4zM14 1h1v1h-1zM3 2h2v1h-2zM9 2h2v1h-2zM14 2h1v1h-1zM2 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM1 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM12 6h1v1h-1zM2 7h1v1h-1zM6 7h2v1h-2zM11 7h1v1h-1zM14 7h1v1h-1zM3 8h8v1h-8z" fill="currentColor"></path></svg></td><th scope="row">Attention</th><td>Lights up when your fella wants something. Tap it to see what.</td></tr></tbody>
+</table>
+<p>When your fella needs something, the <strong>Attention</strong> icon lights up, and so does the icon that fixes it: Feed when hungry, Play when bored, Medicine when sick, Clean when messy, Light when sleepy.</p>
+
+<h2 id="buttons">The side buttons: PWR and BOOT</h2>
+<div class="btns">
+  <div class="card"><span class="pill">PWR</span>
+    <h3>Power button</h3>
+    <p><strong>Press it</strong> to turn the screen off, and again to turn it back on. It can take up to a second to respond.</p>
+    <p><strong>Hold it for about 6 seconds</strong> to switch the whole device off. Press it once to switch it back on.</p>
+  </div>
+  <div class="card"><span class="pill">BOOT</span>
+    <h3>Boot button</h3>
+    <p><strong>Press it</strong> to turn the screen off, and again to turn it back on. It responds straight away.</p>
+    <p>It’s also used for updating: if your computer can’t find the device on the <a href="../index.html#update">Update device</a> page, plug in the USB-C cable, switch the device fully off, then hold BOOT while you switch it back on with PWR.</p>
+  </div>
+</div>
+<div class="card note"><strong>Pocket mode</strong>
+  <p>If you turn the screen off with a button, touching the screen won’t wake it, so it stays off in a pocket or bag. Only a button turns it back on. If the screen went off by itself (see <a href="#settings">Auto off</a>), a tap wakes it too. Picking the device up doesn’t wake it.</p>
+</div>
+<div class="card note"><strong>Off doesn’t mean paused</strong>
+  <p>Your fella keeps living while the screen or the device is off. Their needs keep changing, and anything that happened (a poop, growing up, even an ending) is waiting when you look. A healthy fella left alone lasts under two days. Going away? Use the <a href="#lock">Lock</a> first.</p>
+</div>
+
+<h2 id="touch">Taps and holds</h2>
+<table>
+  <tbody>
+    <tr><th scope="row">Tap your fella</th><td>Pets them. A heart floats up, and they trust you a little more. About 30 seconds of petting an hour counts, then they’ve had enough and shake their head.</td></tr>
+    <tr><th scope="row">Tap an empty spot</th><td>Shows the time. This works in the dark too.</td></tr>
+    <tr><th scope="row">Hold the screen</th><td>Hold for about a second to open <a href="#settings">Settings</a>.</td></tr>
+    <tr><th scope="row">Tap the litter box</th><td>It appears at the bottom right when there’s poop in it. Tap it and repeatedly swipe the litter to clean up.</td></tr>
+    <tr><th scope="row">Tap a gift</th><td>A wrapped box at the bottom left. Tap it to open it.</td></tr>
+    <tr><th scope="row">In a game</th><td><span class="k">BACK</span> (top right) leaves the game. When a game ends, <span class="k">REPLAY</span> (top left) plays again. A game left untouched for 30 seconds goes back home.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="first-hour">The first hour</h2>
+<p>Your Lil Blob teaches you how to look after it. Every few minutes it asks for something new. Answer each call with its icon:</p>
+<table>
+  <thead><tr><th scope="col">It says</th><th scope="col">Tap</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">HUNGRY</th><td>Feed</td></tr>
+    <tr><th scope="row">SLEEPY</th><td>Light (turn it off)</td></tr>
+    <tr><th scope="row">BORED</th><td>Play</td></tr>
+    <tr><th scope="row">SICK</th><td>Medicine</td></tr>
+    <tr><th scope="row">MESSY</th><td>Clean</td></tr>
+    <tr><th scope="row">CHECK ME</th><td>Meter</td></tr>
+    <tr><th scope="row">HELLO!</th><td>Attention</td></tr>
+  </tbody>
+</table>
+<p>In the first few minutes it catches a <strong>starter bug</strong>: cure it with Medicine. At 6 to 9 minutes old it takes a <strong>nap</strong>: turn the light off. When every lesson is done it says <span class="k">ALL LEARNED</span>. Once it has learned them all and is an hour old, it grows into a <strong>Lil Blub</strong>.</p>
+
+<h2 id="care">Looking after your fella</h2>
+<p>When the Attention icon lights up, tap it to see what’s wrong, then tap the icon that fixes it.</p>
+<div class="shots">
+  <figure><span class="shot"><img src="img/hungry.png" width="336" height="240" alt="HUNGRY on the screen" loading="lazy"></span><figcaption>HUNGRY: tap Feed.</figcaption></figure>
+  <figure><span class="shot"><img src="img/messy.png" width="336" height="240" alt="MESSY, with poop beside the fella" loading="lazy"></span><figcaption>MESSY: tap Clean.</figcaption></figure>
+  <figure><span class="shot"><img src="img/asleep_light_on.png" width="336" height="240" alt="SLEEPY, asleep with the light on" loading="lazy"></span><figcaption>SLEEPY: turn the light off.</figcaption></figure>
+  <figure><span class="shot"><img src="img/sick_call.png" width="336" height="240" alt="SICK X3, a speckled fella" loading="lazy"></span><figcaption>SICK X3: three doses of Medicine.</figcaption></figure>
+</div>
+<table>
+  <thead><tr><th scope="col">Call</th><th scope="col">What it means</th><th scope="col">Do this</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">HUNGRY</th><td>The belly is nearly empty.</td><td>Feed</td></tr>
+    <tr><th scope="row">BORED</th><td>Happiness is low.</td><td>Play a game, or pet them</td></tr>
+    <tr><th scope="row">MESSY</th><td>Poop on the floor, or three or more in the box.</td><td>Clean</td></tr>
+    <tr><th scope="row">SLEEPY</th><td>Asleep with the light on.</td><td>Light off</td></tr>
+    <tr><th scope="row">SICK</th><td>One or more sicknesses (SICK X2 means two).</td><td>Medicine, one dose each</td></tr>
+    <tr><th scope="row">UPSET</th><td>Trust is low.</td><td>Keep them fed, clean and happy; pet them</td></tr>
+    <tr><th scope="row">CLOCK?</th><td>The morning after you woke them three times in one night.</td><td>Tap it and set the clock</td></tr>
+  </tbody>
+</table>
+<p>Check how they’re doing any time with the <strong>Meter</strong>. The first page shows name, age and battery. Then come <strong>HUNGRY</strong>, <strong>HAPPY</strong> and <strong>TRUST</strong> (four hearts each), the number of <strong>GIFTS</strong>, how many times they’ve been <strong>SICK</strong>, and their stage.</p>
+<div class="shots"><figure><span class="shot"><img src="img/meter_1.png" width="336" height="240" alt="Meter page: name, age 3 D, battery 87%" loading="lazy"></span><figcaption>The Meter’s first page.</figcaption></figure></div>
+<p>Don’t overfeed: feed when they’re hungry. Every meal given to a fella who’s already full makes them heavier and a little unwell, and the weight comes off slowly. Overfeed too often and they can be lost to it.</p>
+
+<h2 id="sleep">Sleep and the light</h2>
+<p>Your fella goes to bed and wakes up by the clock:</p>
+<table>
+  <thead><tr><th scope="col">Stage</th><th scope="col">Bedtime</th><th scope="col">Wakes</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Lil Blob</th><td>8 pm</td><td>10 am</td></tr>
+    <tr><th scope="row">Lil Blub</th><td>9 pm</td><td>9 am</td></tr>
+    <tr><th scope="row">Lil Blunkus</th><td>9:30 pm</td><td>8:30 am</td></tr>
+    <tr><th scope="row">Lil Fella and Big Blorbus</th><td>10 pm</td><td>8 am</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>When they fall asleep, <strong>turn the light off</strong>. Left on through too much of the night, they wake up sick.</li>
+  <li>In the morning they wake and the light comes back on by itself.</li>
+  <li>Tapping Feed or Play at night asks <span class="k">WAKE UP?</span>. Waking them costs trust, more each time, and three wake-ups in one night makes them sick. A hungry fella will wake for a meal for free.</li>
+  <li>There’s no tiredness: games are free, as often as you like.</li>
+</ul>
+
+<h2 id="sick">Sickness and medicine</h2>
+<p>Fellas never get sick at random. They get sick when:</p>
+<ul>
+  <li>the belly runs completely empty,</li>
+  <li>the light stays on through too much of their night’s sleep, or</li>
+  <li>they’re a brand new Lil Blob (the starter bug, the medicine lesson).</li>
+</ul>
+<p>A sick fella looks speckled, with a little icon by the head for each sickness. Tap <strong>Medicine</strong>: one dose cures one sickness, and the screen says <span class="k">1 MORE</span> until the last one. Untreated sickness is the most common way fellas are lost.</p>
+<p>A blinking <strong>skull</strong> with no speckles means weak, not sick: medicine won’t help. Keep them fed, clean and happy, and they recover.</p>
+
+<h2 id="grow">Growing up</h2>
+<table>
+  <thead><tr><th scope="col">Stage</th><th scope="col">When</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Lil Blob</th><td>From the dropper</td></tr>
+    <tr><th scope="row">Lil Blub</th><td>1 hour old, once the lessons are learned</td></tr>
+    <tr><th scope="row">Lil Blunkus</th><td>1 day old</td></tr>
+    <tr><th scope="row">Lil Fella</th><td>3 days old</td></tr>
+    <tr><th scope="row">Big Blorbus</th><td>From 8 days old, for some looks</td></tr>
+  </tbody>
+</table>
+<p>Before each stage your fella pulses among stars. Then <strong>you pick the new look</strong>: flip through the choices with the arrows and tap your fella to choose. Each choice decides what comes next, and every look you raise is kept in the Journal in Settings. Growing up waits until they’re awake with the light on.</p>
+
+<h2 id="games">Games</h2>
+<p>Tap <strong>Play</strong> and pick a game. Each one opens with a card showing how to play: tap it to start. Every game makes your fella happier, by up to 4 hearts depending on how well you do.</p>
+<table>
+  <tbody>
+    <tr><th scope="row">MOVE</th><td>Slide your finger to steer your fella out of the way of falling things. One hit ends it.</td></tr>
+    <tr><th scope="row">JUMP</th><td>Tap to jump, and tap again in the air to double jump.</td></tr>
+    <tr><th scope="row">YEET</th><td>Press and drag back to stretch the sling, then let go to fling your fella as far as you can.</td></tr>
+    <tr><th scope="row">POP</th><td>A bubble shooter: slide to aim, let go to fire. Three or more of a kind pop.</td></tr>
+    <tr><th scope="row">Clean</th><td>Not a game, but it plays like one: rub back and forth over the poop. You can’t fail.</td></tr>
+    <tr><th scope="row">ORBIT CATCH</th><td>Big Blorbus only, in place of MOVE: tap to hop orbits, eat the planets, dodge the spiky ones.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="explore">Exploring and gifts</h2>
+<p>From <strong>Lil Blunkus</strong> on, a happy, healthy fella sometimes slips out for a walk through a neighbourhood, a forest or a city. A trip takes 2 to 4 minutes, and you watch it on the screen. They often bring back a wrapped gift: a flower, shell, pebble, berry, or a rare gem.</p>
+<div class="shots"><figure><span class="shot"><img src="img/gift.png" width="336" height="240" alt="GIFT! with a wrapped box at the bottom left" loading="lazy"></span><figcaption>Tap the box to open it.</figcaption></figure></div>
+<p>The gift waits at the bottom left until you tap it, and your fella won’t go out again until you do. Gifts are trophies: they’re counted on the Meter’s GIFTS page.</p>
+
+<h2 id="lock">Lock</h2>
+<p>Tap the <strong>padlock</strong> and choose <span class="k">YES</span> to freeze your fella in time. While locked they don’t age, don’t grow up and can’t die. They still get hungry, messy and sleepy, so keep looking after them. Tap the padlock again and choose <span class="k">YES</span> to unlock.</p>
+<div class="shots"><figure><span class="shot"><img src="img/lock_ask.png" width="336" height="240" alt="LOCK? No growing, no dying. YES or NO" loading="lazy"></span><figcaption>Use it before you go away.</figcaption></figure></div>
+
+<h2 id="settings">Settings</h2>
+<p><strong>Hold the screen for about a second</strong> to open Settings. Tap a row to change it. <span class="k">MORE</span> goes to the next page and <span class="k">BACK</span> to the one before.</p>
+<table>
+  <thead><tr><th scope="col">Page</th><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row" rowspan="4">1</th><td><strong>Sound</strong></td><td>Volume from 0 (off) to 5.</td></tr>
+    <tr><td><strong>Brightness</strong></td><td>Five levels. Lower saves battery.</td></tr>
+    <tr><td><strong>Screen</strong></td><td>LCD (the classic grey) or NIGHT (dark).</td></tr>
+    <tr><td><strong>Auto off</strong></td><td>How long the screen stays on untouched: 5, 15 or 30 seconds, 1 minute, or Never.</td></tr>
+    <tr><th scope="row" rowspan="4">2</th><td><strong>Old friends</strong></td><td>The fellas you’ve raised before.</td></tr>
+    <tr><td><strong>Journal</strong></td><td>Every look you’ve raised, by stage.</td></tr>
+    <tr><td><strong>Clock</strong></td><td>Set the date and time.</td></tr>
+    <tr><td><strong>About</strong></td><td>Who made the game, and the version.</td></tr>
+    <tr><th scope="row" rowspan="2">3</th><td><strong>New blob</strong></td><td>Starts over with a new blob. Your current fella is gone.</td></tr>
+    <tr><td><strong>Erase everything</strong></td><td>Removes every fella, your old friends and all settings.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="battery">Battery and charging</h2>
+<ul>
+  <li>Lil Fella runs on a <strong>3.7 V, 400 mAh</strong> battery.</li>
+  <li><strong>Charge it over USB-C.</strong></li>
+  <li>The Meter’s first page shows the charge, with a <span class="k">+</span> while it’s charging.</li>
+  <li>To make a charge last longer, use a shorter <strong>Auto off</strong>, a lower <strong>Brightness</strong>, or turn the screen off with PWR or BOOT. On an AMOLED screen, <strong>NIGHT</strong> mode uses less power too.</li>
+</ul>
+
+<h2 id="endings">Endings</h2>
+<p>Every fella’s life ends one day. A well-kept Lil Fella lives about a month and leaves happily with <span class="k">BYE BYE</span> or <span class="k">THANK YOU</span>. Poor care can end it sooner: <strong>too sick</strong>, <strong>too sad</strong>, <strong>lost trust</strong>, or <strong>overfed</strong>. The screen tells you which.</p>
+<p>Afterwards the dropper comes down over the puddle. Squeeze it three times when it says <span class="k">PUSH</span>, then name a new blob and start again. Your fella is remembered in <strong>Old friends</strong>.</p>
+
+<h2 id="browser">Playing in the browser</h2>
+<ul>
+  <li>Click where you’d tap, and hold the mouse button where you’d hold your finger.</li>
+  <li>Your fella is saved in your browser, on this computer. It’s separate from your device.</li>
+  <li>The clock is your computer’s, so there’s nothing to set.</li>
+  <li>There are no PWR or BOOT buttons in the browser.</li>
+</ul>
+
+<h2 id="help">Need help?</h2>
+<p>Ask us anything, or tell us about a bug.</p>
+<div class="help">
+  <a href="mailto:cs@squishypixelstudios.com">Email cs@squishypixelstudios.com</a>
+  <a href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener">Reddit: r/squishypixelstudios</a>
+</div>
+</main>
+
+<footer>© 2026 Squishy Pixel Studios. All Rights Reserved.</footer>
+</div>
+</body>
+</html>

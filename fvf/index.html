@@ -1,5 +1,7 @@
 <!DOCTYPE html>
+<!-- © 2026 Squishy Pixel Studios. All Rights Reserved. -->
 <title>Future VS Fantasy</title>
+<meta name="copyright" content="© 2026 Squishy Pixel Studios. All Rights Reserved.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -589,6 +591,8 @@ body.online #btnRestart, body.online .speed-grp { display: none !important; }
 .rtile:disabled { opacity: 0.4; cursor: not-allowed; }
 @media (max-width: 980px) { .runebox { grid-template-columns: 1fr; } .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .rgrid { grid-template-columns: 1fr; } }
+.tcopy { position: absolute; left: 0; right: 0; bottom: max(8px, env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; z-index: 4; font-size: 11px; color: rgba(255,255,255,.72); text-shadow: 0 1px 3px #000; pointer-events: none; }
+.bcopy { grid-column: 1 / -1; text-align: center; margin: 4px 0 14px; }
 </style>
 
 <canvas id="view" aria-label="The Rift Lane"></canvas>
@@ -624,6 +628,7 @@ body.online #btnRestart, body.online .speed-grp { display: none !important; }
     <button type="button" class="gside tside fa" data-side="fantasy" aria-label="Play Fantasy: magic, steel and beasts"><canvas aria-hidden="true"></canvas><span class="tword">Fantasy</span><span class="tsub">Magic, steel and beasts</span></button>
     <p class="thint" id="tHint">Click to skip</p>
     <div class="eyebrow tver">Beta version 120</div>
+    <p class="tcopy">© 2026 Squishy Pixel Studios. All Rights Reserved.</p>
     <h1 class="sr-only">Future VS Fantasy</h1>
   </div>
   <div class="panel build" id="build" hidden>
@@ -685,6 +690,7 @@ body.online #btnRestart, body.online .speed-grp { display: none !important; }
     </aside>
     <div class="startbar"><div class="sbrow" id="soloRow"><button type="button" id="btnStart" class="primary">Start skirmish</button><button type="button" id="btnOnline" class="ghost online-btn">Play a friend</button></div>
       <div class="netbar" id="netBar" hidden></div></div>
+    <p class="note-small bcopy">© 2026 Squishy Pixel Studios. All Rights Reserved.</p>
    </div>
   </div>
 </section>
