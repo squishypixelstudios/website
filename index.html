@@ -160,7 +160,7 @@ main{padding-bottom:28px}
         <div class="device"><div class="screen">
           <canvas class="game" id="game" width="368" height="448" tabindex="0" aria-label="Lil Fella, playable: click or tap the screen like the touchscreen. The LCD and AMOLED switch at the bottom of the page changes the game too"></canvas>
         </div></div>
-        <p class="game-note">Tap the screen to play. Your fella is saved in this browser. <button class="linkbtn" id="snd" aria-pressed="true">Sound on</button></p>
+        <p class="game-note">Tap the screen to play. Your fella is saved in this browser. <button class="linkbtn" id="snd" aria-pressed="false">Sound off</button></p>
       </div></div>
     </div>
     <div class="specs">
@@ -174,7 +174,7 @@ main{padding-bottom:28px}
           <dt>Auto off</dt><dd>Screen turns off after 5 seconds to 1 minute untouched, or never. Your choice</dd>
           <dt>Chip</dt><dd>ESP32-S3 with 16 MB storage and 8 MB memory</dd>
           <dt>Clock</dt><dd>Built in, so your pet keeps its own bedtime</dd>
-          <dt>Power</dt><dd>3.7 V, 400 mAh battery, with the charge level shown in the game. USB-C for charging and updates</dd>
+          <dt>Power</dt><dd>3.7 V, 400 mAh battery, with the charge level shown in the game. USB-C for charging and updates. USB-C cable not included; for updates it must be a data-enabled cable, not a charge-only one</dd>
           <dt>Software</dt><dd>Open source. <a href="https://github.com/SquishyPixelStudios/lilfella" target="_blank" rel="noopener">Browse and tinker on GitHub</a></dd>
           <dt>Updates</dt><dd><a href="#update">Update your game software for free</a></dd>
         </dl>
@@ -188,7 +188,7 @@ main{padding-bottom:28px}
       <h1 style="font-size:clamp(2rem,5vw,3rem)">Update your Lil Fella</h1>
       <p class="lead">Plug in your device and install the latest version straight from your browser.</p>
       <ol class="steps">
-        <li>Connect your Lil Fella to your computer with a USB-C cable.</li>
+        <li>Connect your Lil Fella to your computer with a data-enabled USB-C cable (not included). A charge-only cable won’t work.</li>
         <li>Choose your device model below.</li>
         <li>Press Connect and select the device’s port.</li>
         <li>Choose Install and wait for it to finish. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
@@ -201,7 +201,7 @@ main{padding-bottom:28px}
           <span slot="not-allowed" class="status">USB connections only work on the secure version of this page. Open it with https:// in the address.</span>
         </esp-web-install-button>
       </div>
-      <p class="status">Latest version: v1.1.5 · Works in Chrome or Edge on desktop. If the port doesn’t show up, try another USB-C cable (some only charge).</p>
+      <p class="status">Latest version: v1.1.5 · Works in Chrome or Edge on desktop. The USB-C cable is not included and must be data-enabled: if the port doesn’t show up, try another cable (some only charge).</p>
     </div>
   </section>
 </main>
@@ -212,7 +212,7 @@ main{padding-bottom:28px}
 
 <footer class="site-foot">
   <nav class="foot-links" aria-label="More">
-    <a href="play/index.html">Play Lil Fella</a><a href="instructions/index.html">Instructions</a><a href="tree/index.html">Evolution tree</a><a href="fvf/index.html">Future vs Fantasy</a><a href="mailto:cs@squishypixelstudios.com">Support</a>
+    <a href="play/index.html">Play Lil Fella</a><a href="instructions/index.html">Instructions</a><a href="tree/index.html">Evolution tree</a><a href="mailto:cs@squishypixelstudios.com">Support</a>
   </nav>
   <p>© 2026 Squishy Pixel Studios. All Rights Reserved.</p></footer>
 
@@ -274,11 +274,11 @@ main{padding-bottom:28px}
   cv.addEventListener('pointermove',function(e){if(down)pos(e)});
   function up(e){pos(e);down=false}
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  // Sound is on from the start. A browser only lets it begin from a finished tap, a click or a key press (a finger
-  // going down on a touchscreen doesn't count), so any of those, anywhere on the page, starts it.
+  // A browser only lets sound begin from a finished tap, a click or a key press (a finger going down on a touchscreen
+  // doesn't count), so any of those, anywhere on the page, gets it ready: it then plays as soon as Sound is turned on.
   ['pointerup','touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,audioOn,true)});
   // sounds: the game core synthesises each one; a few takes of each are kept
-  var ac=null,master=null,sound=true,takes={};
+  var ac=null,master=null,sound=false,takes={};   // sound starts off: the Sound button under the game turns it on
   function audioOn(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createDynamicsCompressor();master.connect(ac.destination)}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
   function take(id){var l=takes[id]||(takes[id]=[]);if(l.length<3){var n=X.snd_render(id,32000,(Math.random()*0x7fffffff)|1);if(!n)return null;var b=ac.createBuffer(1,n,32000);b.getChannelData(0).set(new Float32Array(X.memory.buffer,X.snd_buf(),n));l.push(b);return b}return l[(Math.random()*l.length)|0]}
   function play(code){if(!ac||!sound)return;var id=code&255,vol=(code>>8)||4,b=take(id);if(!b)return;var src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;g.gain.value=[0,.03,.065,.125,.25,.45][vol>5?5:vol];src.connect(g);g.connect(master);src.start()}

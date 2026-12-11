@@ -84,7 +84,7 @@ ul.how b { color: var(--fg); font-weight: 700; }
     <div class="card">
       <h2>Sound and save</h2>
       <div class="row">
-        <button id="snd" class="on">Sound on</button>
+        <button id="snd">Sound off</button>
         <button id="reset" class="danger">Delete save</button>
         <button id="resetYes" class="danger" hidden>Yes, delete</button>
       </div>
@@ -129,12 +129,12 @@ ul.how b { color: var(--fg); font-weight: 700; }
   cv.addEventListener('pointermove', e => { if (down) pos(e); });
   const up = e => { pos(e); down = false; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  // Sound is on from the start. A browser only lets it begin from a finished tap, a click or a key press (a finger
-  // going down on a touchscreen doesn't count), so any of those, anywhere on the page, starts it.
+  // A browser only lets sound begin from a finished tap, a click or a key press (a finger going down on a touchscreen
+  // doesn't count), so any of those, anywhere on the page, gets it ready: it then plays as soon as Sound is turned on.
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, audioOn, true));
 
   // sounds: the game core synthesises each one (the same code the device runs); a few takes of each are kept
-  let ac = null, sound = true, master = null;
+  let ac = null, sound = false, master = null;   // sound starts off: the Sound button turns it on
   const takes = {};
   function audioOn() {
     if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createDynamicsCompressor(); master.connect(ac.destination); } catch (e) {} }
