@@ -150,7 +150,7 @@ main{padding-bottom:28px}
     <div class="menu" id="menu">
       <div class="item"><b>ESP32-S3-Touch-LCD-1.83 <i class="out">Sold out</i></b><span>1.83″ LCD touchscreen version</span></div>
       <div class="item"><b>ESP32-S3-Touch-AMOLED-1.8 <i class="out">Sold out</i></b><span>1.8″ AMOLED touchscreen version</span></div>
-      <!-- BACK-IN-STOCK SIGN-UP: sent in the background by FormSubmit, which emails each sign-up to cs@squishypixelstudios.com (see the script at the bottom) -->
+      <!-- BACK-IN-STOCK SIGN-UP: sent in the background by Web3Forms, which emails each sign-up to cs@squishypixelstudios.com (see the script at the bottom) -->
       <form class="notify" id="notify">
         <label for="notifyEmail">Get an email when we have more in stock</label>
         <div class="notify-row"><input type="email" id="notifyEmail" required autocomplete="email" placeholder="you@example.com"><input type="text" id="notifyHoney" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Notify me</button></div>
@@ -259,17 +259,18 @@ main{padding-bottom:28px}
   function openShop(){var b=document.getElementById('buyBtn'),m=document.getElementById('menu');closeMenus(m);m.classList.add('open');b.setAttribute('aria-expanded','true');document.getElementById('notifyEmail').focus()}
   document.querySelectorAll('a[href="#store"]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();openShop()}});
   if(location.hash==='#store')openShop();/* arriving from another page's Buy button */
-  /* the sign-up is sent by FormSubmit (formsubmit.co), which emails it to cs@squishypixelstudios.com; the page never leaves */
+  /* the sign-up is sent by Web3Forms (web3forms.com), which emails it to cs@squishypixelstudios.com; the page never leaves. The access key is a public one, made to sit in the page */
   document.getElementById('notify').onsubmit=function(e){e.preventDefault();
     var f=this,inp=document.getElementById('notifyEmail'),btn=f.querySelector('button'),msg=document.getElementById('notifyMsg'),em=inp.value.trim();
     if(!em)return;
     btn.disabled=true;msg.textContent='Sending…';
-    fetch('https://formsubmit.co/ajax/cs@squishypixelstudios.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({email:em,message:'Please email me when Lil Fella is back in stock.',_subject:'Back-in-stock sign-up: Lil Fella',_template:'table',_honey:document.getElementById('notifyHoney').value})})
+    var ac=new AbortController(),giveUp=setTimeout(function(){ac.abort()},20000);/* the form service can hang: give up after 20 s and show the email address */
+    fetch('https://api.web3forms.com/submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:'63b9639d-59de-4cff-a241-0f21fd7f1bd0',email:em,message:'Please email me when Lil Fella is back in stock.',subject:'Back-in-stock sign-up: Lil Fella',from_name:'Lil Fella website',botcheck:document.getElementById('notifyHoney').value})})
       .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status);})})
       .then(function(){inp.value='';msg.textContent='Thanks! We’ll email you when we have more.'})
       .catch(function(){msg.innerHTML='That didn’t go through. Please email <a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a> instead.'})
-      .then(function(){btn.disabled=false})};
+      .then(function(){clearTimeout(giveUp);btn.disabled=false})};
   var model=document.getElementById('model');
   model.onchange=function(){document.getElementById('installer').setAttribute('manifest','firmware/manifest-'+model.value+'.json')};
   var sw=document.getElementById('sw');
