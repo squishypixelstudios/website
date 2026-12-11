@@ -20,10 +20,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;
 .logo{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-right:auto;letter-spacing:-.01em}
 .logo i{width:22px;height:22px;background:var(--accent);border-radius:8px;display:inline-block}
 nav{display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);padding:5px;border-radius:999px;border:1.5px solid var(--line)}
-nav a,.btn{font:inherit;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--mute);padding:8px 16px;border-radius:999px;border:0;background:none;cursor:pointer}
-nav a{font-size:.75rem}
+nav>a,.navbtn,.btn{font:inherit;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--mute);padding:8px 16px;border-radius:999px;border:0;background:none;cursor:pointer}
+nav>a,.navbtn{font-size:.75rem}
+.drop{position:relative;display:inline-block}
+.drop .menu{min-width:0;width:max-content;max-width:calc(100vw - 28px)}
 nav a.on{background:var(--accent);color:var(--onaccent)}
-nav a small{font-size:.65rem;background:var(--accent2);color:var(--ink);padding:2px 7px;border-radius:99px;margin-left:4px}
 .btn.primary{background:var(--accent);color:var(--onaccent);padding:12px 22px;font-size:1rem;box-shadow:var(--shadow)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 .buy{position:relative;display:inline-block}
@@ -32,7 +33,13 @@ nav a small{font-size:.65rem;background:var(--accent2);color:var(--ink);padding:
 .menu .item{display:block;padding:12px 14px;color:var(--ink);text-decoration:none;border-radius:14px}
 a.item:hover,a.item:focus-visible{background:var(--accent2)}
 .menu b{display:block;font-size:.95rem}.menu span{font-size:.78rem;color:var(--mute)}
-.menu .soon{margin:4px 6px 2px;padding:8px 10px;border-radius:12px;background:var(--accent2);font-size:.75rem;text-align:center}
+.menu .out{font-style:normal;font-size:.62rem;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--surface);padding:2px 7px;border-radius:99px;margin-left:4px;white-space:nowrap;vertical-align:middle}
+.notify{margin:4px 6px 2px;padding:10px;border-radius:12px;background:var(--accent2);font-size:.75rem;display:grid;gap:8px}
+.notify label{font-weight:700}
+.notify-row{display:flex;gap:6px}
+.notify input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.notify .btn.primary{padding:8px 14px;font-size:.8rem;box-shadow:none;white-space:nowrap}
+.notify-msg{margin:0;color:var(--ink)}.notify-msg:empty{display:none}
 main{max-width:1000px;margin:0 auto;padding:12px 20px 110px}
 .view{display:none}.view.on{display:block}
 .hero{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;justify-items:center;text-align:center;padding:36px 0}
@@ -91,9 +98,10 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
  .btn.primary#buyBtn{padding:9px 14px;font-size:.72rem;white-space:nowrap}
  .buy-long{display:none}
  .menu{min-width:0;width:min(290px,calc(100vw - 28px))}
- nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px;padding:4px;border-radius:16px;flex-wrap:nowrap}
- nav a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;text-align:center;font-size:.62rem;line-height:1.25;padding:8px 4px;border-radius:12px;min-height:44px}
- nav a small{margin-left:0;font-size:.52rem;padding:1px 6px}
+ nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px;padding:4px;border-radius:16px;flex-wrap:nowrap}
+ nav>a,.navbtn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;text-align:center;font-size:.62rem;line-height:1.25;padding:8px 4px;border-radius:12px;min-height:44px}
+ .drop{display:block}.navbtn{width:100%}
+ .drop .menu{top:calc(100% + 8px);right:0}
  main{padding:8px 14px 28px}
  .hero{padding:20px 0;gap:22px}
  .panel{padding:20px}
@@ -121,8 +129,13 @@ main{padding-bottom:28px}
   <div class="logo"><i></i>Squishy Pixel Studios</div>
   <nav id="nav">
     <a href="#lilfella" data-v="lilfella">Lil Fella</a>
-    <a href="fvf/index.html">Future vs Fantasy <small>Beta</small></a>
     <a href="#update" data-v="update">Update device</a>
+    <div class="drop">
+      <button class="navbtn" type="button" data-menu="upMenu" aria-haspopup="true" aria-expanded="false">Upcoming games ▾</button>
+      <div class="menu" id="upMenu">
+        <a class="item" href="fvf/index.html"><b>Future vs. Fantasy [BETA]</b></a>
+      </div>
+    </div>
   </nav>
   <div class="buy sup">
     <button class="btn ghost" id="supBtn" data-menu="supMenu" aria-haspopup="true" aria-expanded="false">Support ▾</button>
@@ -135,9 +148,14 @@ main{padding-bottom:28px}
   <div class="buy">
     <button class="btn primary" id="buyBtn" data-menu="menu" aria-haspopup="true" aria-expanded="false">Buy<span class="buy-long"> Lil Fella</span> ▾</button>
     <div class="menu" id="menu">
-      <div class="item"><b>ESP32-S3-Touch-LCD-1.83</b><span>1.83″ LCD touchscreen version</span></div>
-      <div class="item"><b>ESP32-S3-Touch-AMOLED-1.8</b><span>1.8″ AMOLED touchscreen version</span></div>
-      <div class="soon">Store coming soon</div>
+      <div class="item"><b>ESP32-S3-Touch-LCD-1.83 <i class="out">Sold out</i></b><span>1.83″ LCD touchscreen version</span></div>
+      <div class="item"><b>ESP32-S3-Touch-AMOLED-1.8 <i class="out">Sold out</i></b><span>1.8″ AMOLED touchscreen version</span></div>
+      <!-- BACK-IN-STOCK SIGN-UP: the site has no server, so this opens the visitor's email app with a message to cs@squishypixelstudios.com for them to send -->
+      <form class="notify" id="notify">
+        <label for="notifyEmail">Get an email when we have more in stock</label>
+        <div class="notify-row"><input type="email" id="notifyEmail" required autocomplete="email" placeholder="you@example.com"><button class="btn primary" type="submit">Notify me</button></div>
+        <p class="notify-msg" id="notifyMsg" role="status"></p>
+      </form>
     </div>
   </div>
 </header>
@@ -146,13 +164,13 @@ main{padding-bottom:28px}
   <section class="view" id="v-lilfella">
     <div class="hero">
       <div>
-        <!-- STORE PLACEHOLDER: swap "#store" for the real store URL when it's live -->
-        <a class="badge" href="#store" title="Store coming soon">Now available</a>
+        <!-- STORE PLACEHOLDER: while sold out, every "#store" link opens the Buy menu and its sign-up; swap "#store" for the real store URL when it's live -->
+        <a class="badge" href="#store" title="Sold out: get an email when we have more">Sold out</a>
         <h1>Lil Fella</h1>
         <p class="lead">A tiny pocket pet. Feed it, play with it, and watch it grow!</p>
         <div class="row">
-          <a class="btn primary" href="#store" title="Store coming soon">Buy Lil Fella</a><!-- STORE PLACEHOLDER: swap "#store" for the real store URL -->
-          <a class="btn ghost" href="instructions/index.html">Instructions</a>
+          <a class="btn primary" href="#store" title="Sold out: get an email when we have more">Buy Lil Fella</a><!-- STORE PLACEHOLDER: swap "#store" for the real store URL -->
+          <a class="btn ghost" href="instructions/index.html">How to play</a>
           <a class="btn ghost" href="tree/index.html">Evolution tree</a>
         </div>
       </div>
@@ -165,17 +183,20 @@ main{padding-bottom:28px}
       </div></div>
     </div>
     <div class="specs">
-      <h2><a href="#store" title="Store coming soon">Also available as a mobile, battery powered, rechargeable device!</a></h2><!-- STORE PLACEHOLDER: swap "#store" for the real store URL -->
+      <h2><a href="#store" title="Sold out: get an email when we have more">Also available as a mobile, battery powered, rechargeable device!</a></h2><!-- STORE PLACEHOLDER: swap "#store" for the real store URL -->
       <p class="lead">A pocket-sized touchscreen pet. Everything is touch to play: tap the icons to feed, play, clean and more. Two buttons, PWR and BOOT, turn the screen on and off.</p>
       <div class="card">
         <h3>Both models</h3>
         <dl>
           <dt>Game screen</dt><dd>About 29 × 35 mm, in four shades of grey</dd>
+          <dt>Size, AMOLED-1.8</dt><dd>About 45.2 × 37.6 mm</dd><!-- from a third-party listing; replace with our own measurements -->
+          <dt>Size, LCD-1.83</dt><dd></dd><!-- SIZE PLACEHOLDER: left blank until measured -->
           <dt>Controls</dt><dd>Touchscreen for play. PWR and BOOT buttons turn the screen on and off</dd>
           <dt>Auto off</dt><dd>Screen turns off after 5 seconds to 1 minute untouched, or never. Your choice</dd>
           <dt>Chip</dt><dd>ESP32-S3 with 16 MB storage and 8 MB memory</dd>
           <dt>Clock</dt><dd>Built in, so your pet keeps its own bedtime</dd>
-          <dt>Power</dt><dd>3.7 V, 400 mAh battery, with the charge level shown in the game. USB-C for charging and updates. USB-C cable not included; for updates it must be a data-enabled cable, not a charge-only one</dd>
+          <dt>Power and USB</dt><dd>USB-C for charging and updates. USB-C cable not included; for updates it must be a data-enabled cable, not a charge-only one</dd>
+          <dt>Battery</dt><dd>3.7 V, 400 mAh, rechargeable, with the charge level shown in the game. Battery life varies with your sound and brightness settings. Active players on full settings will need a charge about once every 16 hours, but conservative players on lower settings can make it last 2 days or more</dd>
           <dt>Software</dt><dd>Open source. <a href="https://github.com/SquishyPixelStudios/lilfella" target="_blank" rel="noopener">Browse and tinker on GitHub</a></dd>
           <dt>Updates</dt><dd><a href="#update">Update your game software for free</a></dd>
         </dl>
@@ -235,6 +256,13 @@ main{padding-bottom:28px}
     m.onclick=function(e){e.stopPropagation()}});
   document.addEventListener('click',function(){closeMenus(null)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus(null)});
+  function openShop(){var b=document.getElementById('buyBtn'),m=document.getElementById('menu');closeMenus(m);m.classList.add('open');b.setAttribute('aria-expanded','true');document.getElementById('notifyEmail').focus()}
+  document.querySelectorAll('a[href="#store"]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();openShop()}});
+  if(location.hash==='#store')openShop();/* arriving from another page's Buy button */
+  document.getElementById('notify').onsubmit=function(e){e.preventDefault();
+    var em=document.getElementById('notifyEmail').value.trim();
+    location.href='mailto:cs@squishypixelstudios.com?subject='+encodeURIComponent('Tell me when Lil Fella is back in stock')+'&body='+encodeURIComponent('Please email me when Lil Fella is back in stock.\n\nMy email address: '+em+'\n');
+    document.getElementById('notifyMsg').textContent='Your email app should open with a message to us. Press send to finish.'};
   var model=document.getElementById('model');
   model.onchange=function(){document.getElementById('installer').setAttribute('manifest','firmware/manifest-'+model.value+'.json')};
   var sw=document.getElementById('sw');
