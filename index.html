@@ -39,7 +39,7 @@ a.item:hover,a.item:focus-visible{background:var(--accent2)}
 .notify-row{display:flex;gap:6px}
 .notify input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .notify .btn.primary{padding:8px 14px;font-size:.8rem;box-shadow:none;white-space:nowrap}
-.notify-msg{margin:0;color:var(--ink)}.notify-msg:empty{display:none}
+.notify-msg{margin:0;color:var(--ink)}.notify-msg a{color:var(--ink)}.notify-msg:empty{display:none}
 main{max-width:1000px;margin:0 auto;padding:12px 20px 110px}
 .view{display:none}.view.on{display:block}
 .hero{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;justify-items:center;text-align:center;padding:36px 0}
@@ -150,10 +150,10 @@ main{padding-bottom:28px}
     <div class="menu" id="menu">
       <div class="item"><b>ESP32-S3-Touch-LCD-1.83 <i class="out">Sold out</i></b><span>1.83″ LCD touchscreen version</span></div>
       <div class="item"><b>ESP32-S3-Touch-AMOLED-1.8 <i class="out">Sold out</i></b><span>1.8″ AMOLED touchscreen version</span></div>
-      <!-- BACK-IN-STOCK SIGN-UP: the site has no server, so this opens the visitor's email app with a message to cs@squishypixelstudios.com for them to send -->
+      <!-- BACK-IN-STOCK SIGN-UP: sent in the background by FormSubmit, which emails each sign-up to cs@squishypixelstudios.com (see the script at the bottom) -->
       <form class="notify" id="notify">
         <label for="notifyEmail">Get an email when we have more in stock</label>
-        <div class="notify-row"><input type="email" id="notifyEmail" required autocomplete="email" placeholder="you@example.com"><button class="btn primary" type="submit">Notify me</button></div>
+        <div class="notify-row"><input type="email" id="notifyEmail" required autocomplete="email" placeholder="you@example.com"><input type="text" id="notifyHoney" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Notify me</button></div>
         <p class="notify-msg" id="notifyMsg" role="status"></p>
       </form>
     </div>
@@ -259,10 +259,17 @@ main{padding-bottom:28px}
   function openShop(){var b=document.getElementById('buyBtn'),m=document.getElementById('menu');closeMenus(m);m.classList.add('open');b.setAttribute('aria-expanded','true');document.getElementById('notifyEmail').focus()}
   document.querySelectorAll('a[href="#store"]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();openShop()}});
   if(location.hash==='#store')openShop();/* arriving from another page's Buy button */
+  /* the sign-up is sent by FormSubmit (formsubmit.co), which emails it to cs@squishypixelstudios.com; the page never leaves */
   document.getElementById('notify').onsubmit=function(e){e.preventDefault();
-    var em=document.getElementById('notifyEmail').value.trim();
-    location.href='mailto:cs@squishypixelstudios.com?subject='+encodeURIComponent('Tell me when Lil Fella is back in stock')+'&body='+encodeURIComponent('Please email me when Lil Fella is back in stock.\n\nMy email address: '+em+'\n');
-    document.getElementById('notifyMsg').textContent='Your email app should open with a message to us. Press send to finish.'};
+    var f=this,inp=document.getElementById('notifyEmail'),btn=f.querySelector('button'),msg=document.getElementById('notifyMsg'),em=inp.value.trim();
+    if(!em)return;
+    btn.disabled=true;msg.textContent='Sending…';
+    fetch('https://formsubmit.co/ajax/cs@squishypixelstudios.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({email:em,message:'Please email me when Lil Fella is back in stock.',_subject:'Back-in-stock sign-up: Lil Fella',_template:'table',_honey:document.getElementById('notifyHoney').value})})
+      .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||r.status);})})
+      .then(function(){inp.value='';msg.textContent='Thanks! We’ll email you when we have more.'})
+      .catch(function(){msg.innerHTML='That didn’t go through. Please email <a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a> instead.'})
+      .then(function(){btn.disabled=false})};
   var model=document.getElementById('model');
   model.onchange=function(){document.getElementById('installer').setAttribute('manifest','firmware/manifest-'+model.value+'.json')};
   var sw=document.getElementById('sw');
