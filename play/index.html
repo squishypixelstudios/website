@@ -48,7 +48,7 @@ button, select { font: inherit; font-size: 14px; color: var(--fg); background: v
 button:hover { border-color: var(--accent); }
 button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-button.danger { color: var(--warn); }
+#snd { min-width: calc(9ch + 26px); }   /* wide enough for "Sound off": "Sound on" is shorter, and the button changed size */
 .mono { font-family: var(--font-mono); font-size: 12.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
 ul.how { margin: 0; padding-left: 18px; color: var(--dim); display: flex; flex-direction: column; gap: 4px; }
 ul.how b { color: var(--fg); font-weight: 700; }
@@ -85,10 +85,8 @@ ul.how b { color: var(--fg); font-weight: 700; }
       <h2>Sound and save</h2>
       <div class="row">
         <button id="snd">Sound off</button>
-        <button id="reset" class="danger">Delete save</button>
-        <button id="resetYes" class="danger" hidden>Yes, delete</button>
       </div>
-      <p class="mono" id="msg">Your fella is saved in this browser.</p>
+      <p class="mono">Your fella is saved in this browser.</p>
     </div>
   </section>
 </main>
@@ -191,8 +189,5 @@ ul.how b { color: var(--fg); font-weight: 700; }
   document.getElementById('speed').addEventListener('change', e => X.timescale(+e.target.value));
   const sndBtn = document.getElementById('snd');
   sndBtn.addEventListener('click', () => { audioOn(); sound = !sound; sndBtn.classList.toggle('on', sound); sndBtn.textContent = sound ? 'Sound on' : 'Sound off'; });
-  const msg = document.getElementById('msg'), rs = document.getElementById('reset'), ry = document.getElementById('resetYes');
-  rs.addEventListener('click', () => { ry.hidden = !ry.hidden; msg.textContent = ry.hidden ? 'Your fella is saved in this browser.' : 'This removes your fella from this browser.'; });
-  ry.addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch (e) {} msg.textContent = 'Save deleted. Reloading...'; setTimeout(() => location.reload(), 400); });
 })();
 </script>
