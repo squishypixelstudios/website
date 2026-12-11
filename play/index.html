@@ -35,8 +35,8 @@ main { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28
 .dev { flex: 0 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
 h1 { font-family: var(--font-display); font-weight: 400; font-size: 30px; letter-spacing: .04em; margin: 0; text-wrap: balance; }
 .sub { margin: 0; color: var(--dim); text-align: center; max-width: 36ch; }
-.shell { width: 100%; max-width: 400px; background: linear-gradient(160deg, var(--shell-hi), var(--shell) 55%); border-radius: 40px; padding: 16px; box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 18px 40px rgba(0,0,0,.28); }
-canvas { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 368 / 448; border-radius: 26px; image-rendering: pixelated; background: #000; touch-action: none; cursor: pointer; }
+.shell { width: 100%; max-width: 208px; background: linear-gradient(160deg, var(--shell-hi), var(--shell) 55%); border-radius: 28px; padding: 12px; box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 18px 40px rgba(0,0,0,.28); }
+canvas { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 368 / 448; border-radius: 16px; image-rendering: pixelated; background: #000; touch-action: none; cursor: pointer; }
 canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .badge { font-family: var(--font-display); font-size: 11px; letter-spacing: .12em; color: #8a9097; text-align: center; margin-top: 10px; }
 .side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -115,6 +115,10 @@ ul.how b { color: var(--fg); font-weight: 700; }
   try { X.set_board(localStorage.getItem('sp-theme4') === 'slimedark' ? 1 : 0); } catch (e) {}
   const now = new Date();
   X.init((Math.random() * 4294967295) >>> 0, now.getFullYear(), now.getMonth() + 1, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds());
+
+  // Auto off is Never on the web (a new save starts that way). A save from before that was the default is moved over
+  // once per browser; after that whatever is picked in Settings is kept.
+  try { if (!localStorage.getItem('lil-fella-stay-on')) { X.auto_off_never(); localStorage.setItem('lil-fella-stay-on', '1'); } } catch (e) {}
 
   const cv = document.getElementById('screen');
   const ctx = cv.getContext('2d');

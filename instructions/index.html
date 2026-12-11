@@ -21,6 +21,21 @@ a{color:inherit}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
 .top a{font-family:var(--pix);font-size:.8rem;text-decoration:none;padding:10px 4px}
 .top a.play{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px}
+.top .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.top .ghost,.sup summary{font-family:var(--pix);font-size:.8rem;line-height:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.top .ghost:hover,.sup summary:hover{background:var(--chip)}
+.sup{position:relative}
+.sup summary{list-style:none;user-select:none}
+.sup summary::-webkit-details-marker{display:none}
+.sup .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:min(270px,calc(100vw - 40px));background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:6px}
+.sup.up .menu{top:auto;bottom:calc(100% + 8px)}
+.sup .menu a{display:block;padding:10px 12px;border-radius:12px;font-size:.8rem}
+.sup .menu a:hover,.sup .menu a:focus-visible{background:var(--chip)}
+.sup .menu b,.sup .menu span{display:block}
+.sup .menu span{font-size:.68rem;color:var(--mute)}
+.top.bot{margin-top:56px;border-bottom:0;border-top:1px solid var(--line)}
+.top.bot+footer{margin-top:0}
+@media(max-width:640px){.sup .menu{right:auto;left:0}}
 h1,h2,h3,.pixel{font-family:var(--pix);font-weight:700;letter-spacing:.03em;line-height:1.25}
 h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:36px 0 8px}
 .lead{color:var(--mute);font-size:1.1rem;margin:0 0 22px;max-width:60ch}
@@ -72,7 +87,17 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
 <div class="wrap">
 <nav class="top" aria-label="Site">
   <a href="../index.html">← Squishy Pixel Studios</a>
-  <a class="play" href="../index.html#store" title="Store coming soon">Buy Lil Fella</a><!-- STORE PLACEHOLDER: swap for the real store URL -->
+  <div class="grp">
+    <details class="sup">
+      <summary>Support ▾</summary>
+      <div class="menu">
+        <a href="mailto:cs@squishypixelstudios.com"><b>Email us</b><span>cs@squishypixelstudios.com</span></a>
+        <a href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener"><b>Reddit</b><span>r/squishypixelstudios</span></a>
+      </div>
+    </details>
+    <button type="button" class="ghost" title="Donations coming soon">Donate</button><!-- DONATE PLACEHOLDER: goes nowhere yet; make it a link when there is somewhere to send people -->
+    <a class="play" href="../index.html#store" title="Store coming soon">Buy Lil Fella</a><!-- STORE PLACEHOLDER: swap for the real store URL -->
+  </div>
 </nav>
 
 <main>
@@ -308,6 +333,21 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
   <a href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener">Reddit: r/squishypixelstudios</a>
 </div>
 </main>
+
+<nav class="top bot" aria-label="Site, again">
+  <a href="../index.html">← Squishy Pixel Studios</a>
+  <div class="grp">
+    <details class="sup up">
+      <summary>Support ▾</summary>
+      <div class="menu">
+        <a href="mailto:cs@squishypixelstudios.com"><b>Email us</b><span>cs@squishypixelstudios.com</span></a>
+        <a href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener"><b>Reddit</b><span>r/squishypixelstudios</span></a>
+      </div>
+    </details>
+    <button type="button" class="ghost" title="Donations coming soon">Donate</button><!-- DONATE PLACEHOLDER: goes nowhere yet; make it a link when there is somewhere to send people -->
+    <a class="play" href="../index.html#store" title="Store coming soon">Buy Lil Fella</a><!-- STORE PLACEHOLDER: swap for the real store URL -->
+  </div>
+</nav>
 
 <footer>© 2026 Squishy Pixel Studios. All Rights Reserved.</footer>
 </div>
