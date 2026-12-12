@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- © 2026 Squishy Pixel Studios. All Rights Reserved. -->
+<html lang="en" data-theme="slimecream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Donate · Squishy Pixel Studios</title>
+<meta name="description" content="Support Squishy Pixel Studios with a bitcoin donation.">
+<meta name="copyright" content="© 2026 Squishy Pixel Studios. All Rights Reserved.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<script>try{if(localStorage.getItem('sp-theme4')==='slimedark')document.documentElement.dataset.theme='slimedark'}catch(e){}</script>
+<style>
+/* the same two looks as the rest of the site: LCD (light, the default) and AMOLED (dark), picked on the home page */
+:root{--bg:#f4f1ea;--surface:#faf8f2;--ink:#222;--mute:#625f56;--line:#e0dccf;--chip:#e9e5da;--grid:#ece8dc;--pix:"Silkscreen",ui-monospace,monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme="slimedark"]{--bg:#161614;--surface:#201f1c;--ink:#f4f1ea;--mute:#b3b0a4;--line:#34332d;--chip:#2c2b27;--grid:#2a2924}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.top a{font-family:var(--pix);font-size:.8rem;text-decoration:none;padding:10px 4px}
+.top a.play{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px}
+.top .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.top .ghost,.sup summary{font-family:var(--pix);font-size:.8rem;line-height:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.top .ghost:hover,.sup summary:hover{background:var(--chip)}
+.sup{position:relative}
+.sup summary{list-style:none;user-select:none}
+.sup summary::-webkit-details-marker{display:none}
+.sup .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:min(270px,calc(100vw - 40px));background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:6px}
+.sup .menu a{display:block;padding:10px 12px;border-radius:12px;font-size:.8rem}
+.sup .menu a:hover,.sup .menu a:focus-visible{background:var(--chip)}
+.sup .menu b,.sup .menu span{display:block}
+.sup .menu span{font-size:.68rem;color:var(--mute)}
+@media(max-width:640px){.sup .menu{right:auto;left:0}}
+/* phones: the site name on one line, the three buttons together on the next */
+@media(max-width:640px){.wrap{padding:0 16px} .top{padding:10px 0;row-gap:4px} .top .grp{margin-left:0;gap:6px} .top .ghost,.sup summary{font-size:.68rem;padding:8px 12px} .top a.play{font-size:.68rem;padding:9px 13px}}
+h1,h2,.pixel{font-family:var(--pix);font-weight:700;letter-spacing:.03em;line-height:1.25}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:36px 0 8px}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 22px;max-width:60ch}
+h2{font-size:1.35rem;margin:54px 0 14px}
+p{max-width:68ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.bio{padding:24px 26px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
+.bio p{margin:0;font-size:1.1rem}
+main{text-align:center}main p,main .lead{margin-inline:auto}
+.help{display:flex;gap:12px;flex-wrap:wrap}
+.help a{font-family:var(--pix);font-size:.8rem;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px}
+.help a:hover{background:var(--chip)}
+.qr{width:min(260px,100%);margin:0 auto;background:#fff;border-radius:12px;overflow:hidden}
+.qr svg{display:block;width:100%;height:auto}
+.addr{display:block;font:.95rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere;margin:16px 0;user-select:all}
+.help{justify-content:center}
+.help button{font-family:var(--pix);font-size:.8rem;color:var(--ink);border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px;cursor:pointer}
+.help button:hover{background:var(--chip)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--mute);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site">
+  <a href="../index.html">← Squishy Pixel Studios</a>
+</nav>
+
+<main>
+<h1>Donate</h1>
+<p class="lead">Thank you for supporting Squishy Pixel Studios. Donations are by bitcoin.</p>
+<div class="card">
+  <div class="qr" role="img" aria-label="QR code for the bitcoin donation address"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h45v45H0z"/><path stroke="#000000" d="M4 4.5h7m1 0h1m2 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1m2 0h7M4 5.5h1m5 0h1m4 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h5m1 0h3m3 0h4m1 0h2m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m8 0h1m2 0h2m1 0h3m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h4m1 0h2m2 0h1m4 0h2m3 0h1m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m3 0h10m1 0h1m2 0h1M4 12.5h1m3 0h1m1 0h4m2 0h6m1 0h3m1 0h3m3 0h5m2 0h1M6 13.5h1m1 0h1m4 0h1m1 0h1m2 0h1m3 0h1m2 0h3m1 0h1m1 0h2m3 0h1m1 0h2M4 14.5h4m2 0h2m1 0h2m4 0h1m1 0h1m3 0h7m1 0h1m1 0h2m1 0h1M4 15.5h1m2 0h1m1 0h1m1 0h1m1 0h3m3 0h3m2 0h2m1 0h2m1 0h1m2 0h4m1 0h1M6 16.5h1m1 0h1m1 0h9m2 0h1m1 0h1m1 0h2m1 0h1m3 0h4m2 0h1M4 17.5h1m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h2m3 0h2m1 0h1M4 18.5h2m4 0h1m3 0h2m1 0h3m2 0h1m3 0h2m1 0h1m1 0h2m1 0h1m1 0h3M6 19.5h2m5 0h2m1 0h2m2 0h2m3 0h2m5 0h1m3 0h1m1 0h2M4 20.5h3m2 0h2m2 0h2m1 0h1m5 0h2m1 0h1m2 0h1m4 0h2m3 0h1m1 0h1M5 21.5h3m1 0h1m7 0h1m2 0h3m2 0h3m1 0h4m2 0h3M5 22.5h4m1 0h1m5 0h3m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2M4 23.5h1m3 0h1m4 0h2m3 0h1m2 0h2m2 0h2m1 0h1m1 0h3m1 0h1m1 0h5M5 24.5h2m2 0h4m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m5 0h1m1 0h1m2 0h2m1 0h1M6 25.5h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h3m5 0h5m1 0h1m1 0h2m2 0h1M4 26.5h2m2 0h5m1 0h3m1 0h3m1 0h1m2 0h3m2 0h2m4 0h1M4 27.5h2m2 0h2m4 0h1m3 0h1m1 0h1m4 0h3m2 0h1m4 0h2m1 0h3M5 28.5h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h5m5 0h2m3 0h3M4 29.5h2m1 0h1m3 0h3m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h5m1 0h3M7 30.5h2m1 0h2m2 0h2m1 0h1m1 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h1M8 31.5h2m1 0h1m1 0h1m1 0h1m1 0h11m2 0h1m1 0h1m2 0h1m2 0h3M4 32.5h4m1 0h3m1 0h2m2 0h2m1 0h2m3 0h4m3 0h5m1 0h2M12 33.5h4m2 0h2m2 0h1m1 0h1m1 0h2m1 0h4m3 0h4M4 34.5h7m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m2 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m2 0h3m1 0h6m1 0h4m2 0h3m3 0h1m1 0h3M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h5m1 0h1m3 0h5m1 0h3M4 37.5h1m1 0h3m1 0h1m2 0h1m1 0h4m1 0h2m3 0h1m1 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h5m1 0h3m1 0h2M4 39.5h1m5 0h1m7 0h1m2 0h1m1 0h6m4 0h1m1 0h1m2 0h2M4 40.5h7m1 0h6m1 0h1m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h4"/></svg></div>
+  <code class="addr" id="addr">bc1q72w5wualah2hj9nnxt0p6n0y5la2cfvpyd7cu9</code>
+  <div class="help">
+    <button type="button" id="copy">Copy address</button>
+    <a href="bitcoin:bc1q72w5wualah2hj9nnxt0p6n0y5la2cfvpyd7cu9?message=Received%20donation">Open in wallet app</a>
+  </div>
+  <p class="soon" id="copied" role="status"></p>
+</div>
+<p>Send only bitcoin (BTC) to this address.</p>
+</main>
+
+<footer>© 2026 Squishy Pixel Studios. All Rights Reserved.</footer>
+</div>
+<script>
+document.getElementById('copy').onclick=function(){
+  var msg=document.getElementById('copied');
+  function fail(){msg.textContent='Could not copy. Select the address above instead.'}
+  if(!navigator.clipboard)return fail();
+  navigator.clipboard.writeText(document.getElementById('addr').textContent).then(function(){msg.textContent='Address copied'},fail);
+};
+</script>
+</body>
+</html>
