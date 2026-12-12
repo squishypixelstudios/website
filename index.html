@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
 <style>
 /* Two looks, matching the two Lil Fella screens: LCD (light, the default) and AMOLED (dark) */
-:root{--bg:#f4f1ea;--surface:#faf8f2;--ink:#222;--mute:#77746a;--accent:#222;--accent2:#d9d6cc;--onaccent:#f4f1ea;--line:#e0dccf;--grid:#ece8dc;--r:14px;--shadow:none;--font:"Silkscreen",ui-monospace,monospace;
+:root{--bg:#f4f1ea;--surface:#faf8f2;--ink:#222;--mute:#77746a;--accent:#222;--accent2:#d9d6cc;--onaccent:#f4f1ea;--line:#e0dccf;--grid:#ece8dc;--r:14px;--shadow:none;--font:"Silkscreen",ui-monospace,monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="slimedark"]{--bg:#161614;--surface:#201f1c;--ink:#f4f1ea;--mute:#a19e92;--accent:#f4f1ea;--accent2:#33322d;--onaccent:#161614;--line:#34332d;--grid:#2a2924;--shadow:0 0 28px rgba(244,241,234,.07)}
 *{box-sizing:border-box}
@@ -82,26 +82,59 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
 .card dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:10px 18px}
 .card dt{color:var(--mute);font-size:.85rem}.card dd{margin:0;font-size:.95rem;overflow-wrap:anywhere}
 .card dd a{color:var(--ink)}
+/* ===== the header on phones and tablets: one row (name, Buy, Menu); Menu opens everything else as a list under it ===== */
+.links{display:contents}/* large screens: its parts sit in the header row as if it weren't there */
+.ph-label,.menubtn{display:none}
+.menubtn i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
+@media(min-width:1181px) and (max-width:1360px){/* small laptops: a little tighter, so the header still fits on one row */
+ header{gap:8px}.logo{font-size:.9rem}#nav>a,#nav .navbtn{padding:8px 12px}.buy-long{display:none}
+}
+@media(max-width:1180px){
+ header{flex-wrap:nowrap;gap:8px}
+ .logo{min-width:0;line-height:1.25}
+ .buy{position:static}
+ #menu{top:calc(100% + 6px);right:20px}
+ .menubtn{display:grid;place-items:center;flex:none;width:44px;height:42px;padding:0}
+ .menubtn[aria-expanded="true"]{background:var(--accent2)}
+ .links{display:none;position:absolute;top:100%;right:0;width:min(340px,100%);max-height:calc(100vh - 90px);overflow-y:auto;flex-direction:column;padding:8px 8px 14px;background:var(--surface);border:1.5px solid var(--line);border-top:0;border-radius:0 0 0 20px;box-shadow:0 18px 36px rgba(0,0,0,.16)}
+ .links.open{display:flex}
+ #nav{display:flex;flex-direction:column;gap:2px;padding:0;background:none;border:0;border-radius:0}
+ #nav>a{font-size:.82rem;color:var(--ink);padding:12px 14px;border-radius:14px}
+ #nav>a.on{color:var(--onaccent)}
+ #nav>a:not(.on):hover{background:var(--accent2)}
+ .drop{display:block;position:static}
+ .links .navbtn,#supBtn{display:none}
+ .ph-label{display:block;margin:8px 6px 0;padding:12px 8px 2px;border-top:1px solid var(--line);font-size:.62rem;font-weight:700;color:var(--mute);letter-spacing:.06em}
+ .links .buy.sup{display:block;position:static}
+ .links .menu{display:block;position:static;width:auto;min-width:0;max-width:none;padding:0;background:none;border:0;box-shadow:none}
+ .links .menu .item{padding:11px 14px}
+ .links .menu b{font-size:.82rem}
+ #donBtn{align-self:flex-start;margin:12px 6px 0;font-size:.75rem}
+}
 /* ===== phones ===== */
 @media(max-width:760px){
- header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 14px;align-items:center}
- .logo{font-size:.8rem;margin-right:0;min-width:0;line-height:1.2}
+ header{padding:10px 14px}
+ .logo{font-size:.72rem}
  .logo i{width:18px;height:18px;border-radius:6px;flex:none}
- header{grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px 6px}
- .buy{grid-row:1;position:static}
- .logo{grid-column:1;grid-row:1}
- #donBtn{grid-column:3;grid-row:1}
- .buy.sup{grid-column:2}
- .buy:not(.sup){grid-column:4}
- #supBtn,#donBtn{padding:9px 10px;font-size:.68rem;white-space:nowrap}
- .menu{top:54px;right:14px}
- .btn.primary#buyBtn{padding:9px 14px;font-size:.72rem;white-space:nowrap}
+ .btn.primary#buyBtn{padding:10px 14px;font-size:.72rem;white-space:nowrap}
  .buy-long{display:none}
- .menu{min-width:0;width:min(290px,calc(100vw - 28px))}
- nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px;padding:4px;border-radius:16px;flex-wrap:nowrap}
- nav>a,.navbtn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;text-align:center;font-size:.62rem;line-height:1.25;padding:8px 4px;border-radius:12px;min-height:44px}
- .drop{display:block}.navbtn{width:100%}
- .drop .menu{top:calc(100% + 8px);right:0}
+ #menu{right:14px;min-width:0;width:min(300px,calc(100vw - 28px))}
+ .notify{grid-template-columns:minmax(0,1fr)}/* the email box shrinks to fit, so Notify me stays inside the menu */
+ .menubtn{width:42px;height:38px}
+ .links{width:100%;left:0;border-left:0;border-right:0;border-radius:0}
+ /* long text in the plain font: the pixel font is for headings, labels and buttons */
+ .specs>.lead,.panel .lead,.gfx-note,.game-note,.card dd,.steps li,.status,.menu span,.notify label,.notify-msg{font-family:var(--body);letter-spacing:0}
+ .specs>.lead,.panel .lead{font-size:1rem;line-height:1.55}
+ .panel .lead{max-width:none}
+ .card dd{font-size:1rem;line-height:1.5}
+ .gfx-note,.game-note{font-size:.85rem}
+ .steps li{font-size:.98rem;line-height:1.45}
+ .status{font-size:.9rem}
+ .specs h2{font-size:1.1rem;line-height:1.7}
+ .hero .row{flex-direction:column;align-items:stretch;width:min(300px,100%);margin-inline:auto;gap:10px}
+ .hero .row .btn{text-align:center;padding:12px 16px;font-size:.85rem}
+ .foot-links{border-radius:16px;padding:6px;gap:0 6px}
+ .foot-links a{font-size:.7rem;padding:10px 8px}
  main{padding:8px 14px 28px}
  .hero{padding:20px 0;gap:22px}
  .panel{padding:20px}
@@ -120,16 +153,24 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
 .foot-links a{color:var(--ink);text-decoration:none;font-size:.8rem;padding:8px 2px}
 .foot-links a:hover{text-decoration:underline}
 main{padding-bottom:28px}
+/* About: the page's very bottom right corner (level with the LCD / AMOLED switch once scrolled to the end) */
+body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}/* at least the window's height, so a short view (Update) still puts About in the window's corner */
+.btn.about{position:absolute;right:20px;bottom:16px;font-size:.75rem;padding:8px 16px}
+.btn.about:hover,.btn.about:focus-visible{background:var(--accent2)}
 @media(max-width:760px){.site-foot{padding:18px 14px calc(22px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:760px){.site-foot{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.btn.about{right:14px;bottom:18px;font-size:.68rem;padding:9px 14px}}
 </style>
 </head>
 <body>
 <header>
   <div class="logo"><i></i>Squishy Pixel Studios</div>
+  <!-- On large screens these sit in the header row as they are; on phones and tablets they are the list the Menu button opens -->
+  <div class="links" id="links">
   <nav id="nav">
     <a href="#lilfella" data-v="lilfella">Lil Fella</a>
     <a href="#update" data-v="update">Update device</a>
     <div class="drop">
+      <span class="ph-label">Upcoming games</span>
       <button class="navbtn" type="button" data-menu="upMenu" aria-haspopup="true" aria-expanded="false">Upcoming games ▾</button>
       <div class="menu" id="upMenu">
         <a class="item" href="fvf/index.html"><b>Future vs. Fantasy [BETA]</b></a>
@@ -137,6 +178,7 @@ main{padding-bottom:28px}
     </div>
   </nav>
   <div class="buy sup">
+    <span class="ph-label">Support</span>
     <button class="btn ghost" id="supBtn" data-menu="supMenu" aria-haspopup="true" aria-expanded="false">Support ▾</button>
     <div class="menu" id="supMenu">
       <a class="item" href="mailto:cs@squishypixelstudios.com"><b>Email us</b><span>cs@squishypixelstudios.com</span></a>
@@ -144,6 +186,7 @@ main{padding-bottom:28px}
     </div>
   </div>
   <button class="btn ghost" id="donBtn" type="button" title="Donations coming soon">Donate</button><!-- DONATE PLACEHOLDER: goes nowhere yet; make it a link when there is somewhere to send people -->
+  </div>
   <div class="buy">
     <button class="btn primary" id="buyBtn" data-menu="menu" aria-haspopup="true" aria-expanded="false">Buy<span class="buy-long"> Lil Fella</span> ▾</button>
     <div class="menu" id="menu">
@@ -157,6 +200,7 @@ main{padding-bottom:28px}
       </form>
     </div>
   </div>
+  <button class="btn ghost menubtn" id="menuBtn" type="button" aria-label="Menu" aria-controls="links" aria-expanded="false"><i></i></button>
 </header>
 
 <main>
@@ -188,8 +232,8 @@ main{padding-bottom:28px}
         <h3>Both models</h3>
         <dl>
           <dt>Game screen</dt><dd>About 29 × 35 mm, in four shades of grey</dd>
-          <dt>Size, AMOLED-1.8</dt><dd>About 45.2 × 37.6 mm</dd><!-- from a third-party listing; replace with our own measurements -->
-          <dt>Size, LCD-1.83</dt><dd></dd><!-- SIZE PLACEHOLDER: left blank until measured -->
+          <dt>Size, AMOLED-1.8</dt><dd>About 1.9 in wide × 1.75 in tall × 0.5 in thick (48 × 44 × 13 mm)</dd>
+          <dt>Size, LCD-1.83</dt><dd>About 1.5 in wide × 1.75 in tall × 0.75 in thick (38 × 44 × 19 mm)</dd>
           <dt>Controls</dt><dd>Touchscreen for play. PWR and BOOT buttons turn the screen on and off</dd>
           <dt>Auto off</dt><dd>Screen turns off after 5 seconds to 1 minute untouched, or never. Your choice</dd>
           <dt>Chip</dt><dd>ESP32-S3 with 16 MB storage and 8 MB memory</dd>
@@ -233,6 +277,7 @@ main{padding-bottom:28px}
     <a href="play/index.html">Play Lil Fella</a><a href="instructions/index.html">Instructions</a><a href="tree/index.html">Evolution tree</a><a href="mailto:cs@squishypixelstudios.com">Support</a>
   </nav>
   <p>© 2026 Squishy Pixel Studios. All Rights Reserved.</p></footer>
+<a class="btn ghost about" href="about/index.html">About</a>
 
 <script>
 (function(){
@@ -246,11 +291,16 @@ main{padding-bottom:28px}
   window.addEventListener('hashchange',show);show();
   document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.go}});
   var menuBtns=document.querySelectorAll('[data-menu]');
-  function closeMenus(except){menuBtns.forEach(function(b){var m=document.getElementById(b.dataset.menu);if(m!==except){m.classList.remove('open');b.setAttribute('aria-expanded','false')}})}
+  /* phones and tablets: the Menu button opens the header's links as a list (on large screens the button is hidden) */
+  var links=document.getElementById('links'),menuBtn=document.getElementById('menuBtn');
+  function panel(o){links.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',o?'true':'false')}
+  function closeMenus(except){menuBtns.forEach(function(b){var m=document.getElementById(b.dataset.menu);if(m!==except){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});panel(false)}
   menuBtns.forEach(function(b){var m=document.getElementById(b.dataset.menu);
     b.onclick=function(e){e.stopPropagation();closeMenus(m);var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')};
     m.onclick=function(e){e.stopPropagation()}});
-  document.addEventListener('click',function(){closeMenus(null)});
+  menuBtn.onclick=function(e){e.stopPropagation();var o=!links.classList.contains('open');closeMenus(null);panel(o)};
+  links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){panel(false)})});/* picking anything closes the list */
+  document.addEventListener('click',function(e){if(links.classList.contains('open')&&links.contains(e.target))return;closeMenus(null)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus(null)});
   function openShop(){var b=document.getElementById('buyBtn'),m=document.getElementById('menu');closeMenus(m);m.classList.add('open');b.setAttribute('aria-expanded','true');document.getElementById('notifyEmail').focus()}
   document.querySelectorAll('a[href="#store"]').forEach(function(a){a.onclick=function(e){e.preventDefault();e.stopPropagation();openShop()}});
