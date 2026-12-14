@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- © 2026 Squishy Pixel Studios. All Rights Reserved. -->
+<html lang="en" data-theme="slimecream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game news sign-up · Squishy Pixel Studios</title>
+<meta name="description" content="Sign up for email news about upcoming games and devices from Squishy Pixel Studios.">
+<meta name="copyright" content="© 2026 Squishy Pixel Studios. All Rights Reserved.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<script>try{if(localStorage.getItem('sp-theme4')==='slimedark')document.documentElement.dataset.theme='slimedark'}catch(e){}</script>
+<style>
+/* the same two looks as the rest of the site: LCD (light, the default) and AMOLED (dark), picked on the home page */
+:root{--bg:#f4f1ea;--surface:#faf8f2;--ink:#222;--mute:#625f56;--line:#e0dccf;--chip:#e9e5da;--grid:#ece8dc;--pix:"Silkscreen",ui-monospace,monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme="slimedark"]{--bg:#161614;--surface:#201f1c;--ink:#f4f1ea;--mute:#b3b0a4;--line:#34332d;--chip:#2c2b27;--grid:#2a2924}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.top a{font-family:var(--pix);font-size:.8rem;text-decoration:none;padding:10px 4px}
+.top a.play{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px}
+.top .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.top .ghost,.sup summary{text-decoration:none;font-family:var(--pix);font-size:.8rem;line-height:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.top .ghost:hover,.sup summary:hover{background:var(--chip)}
+.sup{position:relative}
+.sup summary{list-style:none;user-select:none}
+.sup summary::-webkit-details-marker{display:none}
+.sup .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:min(270px,calc(100vw - 40px));background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:6px}
+.sup .menu a{display:block;padding:10px 12px;border-radius:12px;font-size:.8rem}
+.sup .menu a:hover,.sup .menu a:focus-visible{background:var(--chip)}
+.sup .menu b,.sup .menu span{display:block}
+.sup .menu span{font-size:.68rem;color:var(--mute)}
+@media(max-width:640px){.sup .menu{right:auto;left:0}}
+/* phones: the site name on one line, the three buttons together on the next */
+@media(max-width:640px){.wrap{padding:0 16px} .top{padding:10px 0;row-gap:4px} .top .grp{margin-left:0;gap:6px} .top .ghost,.sup summary{font-size:.68rem;padding:8px 12px} .top a.play{font-size:.68rem;padding:9px 13px}}
+h1,h2,.pixel{font-family:var(--pix);font-weight:700;letter-spacing:.03em;line-height:1.25}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:36px 0 8px}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 22px;max-width:60ch}
+h2{font-size:1.35rem;margin:54px 0 14px}
+p{max-width:68ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.bio{padding:24px 26px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
+.bio p{margin:0;font-size:1.1rem}
+/* the sketches: every picture found in about/sketches/ (sketch-1, sketch-2, ...), in a grid */
+.sketches{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0}
+.sketches button{display:block;width:100%;padding:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in}
+.sketches button:hover,.sketches button:focus-visible{border-color:var(--ink)}
+.sketches img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.soon{color:var(--mute);font-family:var(--pix);font-size:.8rem}
+dialog{max-width:min(96vw,1200px);max-height:94vh;padding:0;border:0;border-radius:12px;background:var(--surface);overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{display:block;max-width:min(96vw,1200px);max-height:94vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}
+dialog button{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:400 1.4rem/1 var(--body);cursor:pointer}
+@media(max-width:640px){dialog button{top:8px;right:8px}}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.games a{display:block;margin:0;text-decoration:none}
+.games a:hover,.games a:focus-visible{border-color:var(--ink)}
+.games b{display:block;font-family:var(--pix);font-size:1rem;margin-bottom:4px}
+.games span{color:var(--mute);font-size:.95rem}
+.games i{font-style:normal;font-family:var(--pix);font-size:.6rem;background:var(--chip);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.help{display:flex;gap:12px;flex-wrap:wrap}
+.help a{font-family:var(--pix);font-size:.8rem;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px}
+.help a:hover{background:var(--chip)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--mute);font-size:.8rem}
+@media(max-width:640px){body{font-size:16px} .bio{padding:20px} .games{grid-template-columns:1fr} .sketches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+form{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend,.lab{display:block;font-family:var(--pix);font-size:.8rem;margin-bottom:8px}
+.pick{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.pick input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+input[type=email]{width:100%;font:inherit;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button.go{justify-self:start;font-family:var(--pix);font-size:.85rem;border:0;border-radius:999px;padding:13px 22px;background:var(--ink);color:var(--bg);cursor:pointer}
+button.go:disabled{opacity:.5}
+#msg{margin:0}#msg:empty{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site">
+  <a href="../index.html">← Squishy Pixel Studios</a>
+  <div class="grp">
+    <details class="sup">
+      <summary>Support ▾</summary>
+      <div class="menu">
+        <a href="mailto:cs@squishypixelstudios.com"><b>Email us</b><span>cs@squishypixelstudios.com</span></a>
+        <a href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener"><b>Reddit</b><span>r/squishypixelstudios</span></a>
+      </div>
+    </details>
+    <a class="ghost" href="../donate/index.html">Donate</a>
+    <span style="display:flex;gap:6px;align-items:center"><a class="ghost" href="../index.html#update">Update device</a>
+    <a class="play" href="../index.html#store" title="Sold out: get an email when we have more">Buy Lil Fella</a></span><!-- STORE PLACEHOLDER: swap for the real store URL -->
+  </div>
+</nav>
+
+<main>
+<h1>Game news</h1>
+<p class="lead">Get an email with news about our games and devices.</p>
+
+<div class="card">
+  <form id="signup">
+    <fieldset>
+      <legend>What would you like to hear about?</legend>
+      <label class="pick"><input type="checkbox" name="game" id="pick-kk" value="Kitten Keeper" checked><span><b>Kitten Keeper</b>: a virtual pet cat</span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-fvf" value="Future VS Fantasy" checked><span><b>Future VS Fantasy</b>: updates to the beta</span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-lf" value="Lil Fella" checked><span><b>Lil Fella</b></span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-pc" value="Planet Cleaners" checked><span><b>Planet Cleaners</b></span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-rb" value="Project: ROUND BOI" checked><span><b>Project: ROUND BOI</b></span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-more" value="All future games and devices" checked><span><b>All future games and devices</b>: whatever we make next</span></label>
+    </fieldset>
+    <div><label class="lab" for="email">Your email</label><input type="email" id="email" required autocomplete="email" placeholder="you@example.com"></div>
+    <input type="text" id="honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="go" type="submit">Sign me up</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div>
+</main>
+
+<footer>© 2026 Squishy Pixel Studios. All Rights Reserved.</footer>
+</div>
+
+<script>
+(function(){
+  /* The "Game news" Google Form (its own form, not the back-in-stock one). Fill in all three from the form:
+     until then the page asks people to email instead, so no sign-up is silently lost.
+     The checkbox options in the form must be spelled exactly like the values above. */
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSfizhviolXI5TIA2aUVL_Qcq3FjGefql92ZS82t6te1hTmnWA/formResponse';
+  var EMAIL_ID='entry.1634360613';
+  var GAMES_ID='entry.510174388';
+  var MAIL='<a href="mailto:cs@squishypixelstudios.com?subject=Game%20news%20sign-up">cs@squishypixelstudios.com</a>';
+  var q=location.hash.slice(1);/* #kk or #fvf: tick just that game */
+  if(q==='kk'||q==='fvf'){Array.prototype.forEach.call(document.querySelectorAll('[name=game]'),function(c){c.checked=c.id==='pick-'+q})}
+  document.getElementById('signup').onsubmit=function(e){e.preventDefault();
+    var f=this,inp=document.getElementById('email'),btn=f.querySelector('button'),msg=document.getElementById('msg'),em=inp.value.trim();
+    var games=Array.prototype.map.call(f.querySelectorAll('[name=game]:checked'),function(c){return c.value});
+    if(!em)return;
+    if(!games.length){msg.textContent='Pick at least one.';return}
+    if(document.getElementById('honey').value)return;
+    if(!FORM||!EMAIL_ID||!GAMES_ID){msg.innerHTML='Sign-ups aren’t open here yet. Please email '+MAIL+' and tell us what you’d like to hear about.';return}
+    var body=new URLSearchParams();body.append(EMAIL_ID,em);games.forEach(function(g){body.append(GAMES_ID,g)});
+    btn.disabled=true;msg.textContent='Sending…';
+    var ac=new AbortController(),giveUp=setTimeout(function(){ac.abort()},20000);
+    fetch(FORM,{method:'POST',mode:'no-cors',signal:ac.signal,body:body})
+      .then(function(){inp.value='';msg.textContent='Thanks! You’re on the list.'})
+      .catch(function(){msg.innerHTML='That didn’t go through. Please email '+MAIL+' instead.'})
+      .then(function(){clearTimeout(giveUp);btn.disabled=false})};
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "022dbdc4202b411680f10499d4678770"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

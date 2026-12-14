@@ -27,6 +27,7 @@ nav>a,.navbtn{font-size:.75rem}
 nav a.on{background:var(--accent);color:var(--onaccent)}
 .btn.primary{background:var(--accent);color:var(--onaccent);padding:12px 22px;font-size:1rem;box-shadow:var(--shadow)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+#updBtn{white-space:nowrap;font-size:.75rem}#updBtn.on{background:var(--accent2)}
 .buy{position:relative;display:inline-block}
 .menu{position:absolute;top:calc(100% + 8px);right:0;min-width:270px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:8px;box-shadow:var(--shadow);display:none;z-index:30}
 .menu.open{display:block}
@@ -117,6 +118,7 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
  .logo{font-size:.72rem}
  .logo i{width:18px;height:18px;border-radius:6px;flex:none}
  .btn.primary#buyBtn{padding:10px 14px;font-size:.72rem;white-space:nowrap}
+ #updBtn{padding:9px 10px;font-size:.62rem}
  .buy-long{display:none}
  #menu{right:14px;min-width:0;width:min(300px,calc(100vw - 28px))}
  .notify{grid-template-columns:minmax(0,1fr)}/* the email box shrinks to fit, so Notify me stays inside the menu */
@@ -147,6 +149,7 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
  .card dl{grid-template-columns:1fr;gap:2px}
  .card dd{margin-bottom:10px}
 }
+@media(max-width:480px){#updBtn{white-space:normal;width:min-content;text-align:center;line-height:1.3;padding:5px 10px;flex:none}}
 .site-foot{max-width:1000px;margin:0 auto;padding:22px 20px 96px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.75rem}
 .site-foot p{margin:0}
 .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 0 14px}
@@ -168,12 +171,12 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   <div class="links" id="links">
   <nav id="nav">
     <a href="#lilfella" data-v="lilfella">Lil Fella</a>
-    <a href="#update" data-v="update">Update device</a>
     <div class="drop">
       <span class="ph-label">Upcoming games</span>
       <button class="navbtn" type="button" data-menu="upMenu" aria-haspopup="true" aria-expanded="false">Upcoming games ▾</button>
       <div class="menu" id="upMenu">
-        <a class="item" href="fvf/index.html"><b>Future vs. Fantasy [BETA]</b></a>
+        <a class="item" href="fvf/index.html"><b>Future vs. Fantasy (play beta now)</b></a>
+        <a class="item" href="signup/index.html"><b>Get updates about future games/devices</b></a>
       </div>
     </div>
   </nav>
@@ -187,6 +190,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   </div>
   <a class="btn ghost" id="donBtn" href="donate/index.html">Donate</a>
   </div>
+  <a class="btn ghost" id="updBtn" href="#update">Update device</a>
   <div class="buy">
     <button class="btn primary" id="buyBtn" data-menu="menu" aria-haspopup="true" aria-expanded="false">Buy<span class="buy-long"> Lil Fella</span> ▾</button>
     <div class="menu" id="menu">
@@ -286,6 +290,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
     var h=(location.hash||'').slice(1);if(views.indexOf(h)<0)h='lilfella';
     views.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h)});
     document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===h)});
+    document.getElementById('updBtn').classList.toggle('on',h==='update');
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show);show();
