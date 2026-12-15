@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- © 2026 Squishy Pixel Studios. All Rights Reserved. -->
+<html lang="en" data-theme="slimecream">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store · Lil Fella · Squishy Pixel Studios</title>
+<meta name="description" content="Lil Fella, a pocket-sized touchscreen pet. Two models: LCD 1.83 inch and AMOLED 1.8 inch.">
+<meta name="copyright" content="© 2026 Squishy Pixel Studios. All Rights Reserved.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<script>try{if(localStorage.getItem('sp-theme4')==='slimedark')document.documentElement.dataset.theme='slimedark'}catch(e){}</script>
+<style>
+/* the same two looks as the rest of the site: LCD (light, the default) and AMOLED (dark), picked on the home page */
+:root{--bg:#f4f1ea;--surface:#faf8f2;--ink:#222;--mute:#625f56;--line:#e0dccf;--chip:#e9e5da;--grid:#ece8dc;--pix:"Silkscreen",ui-monospace,monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme="slimedark"]{--bg:#161614;--surface:#201f1c;--ink:#f4f1ea;--mute:#b3b0a4;--line:#34332d;--chip:#2c2b27;--grid:#2a2924}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.top a{font-family:var(--pix);font-size:.8rem;text-decoration:none;padding:10px 4px}
+.top a.play{background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px}
+.top .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.top .ghost,.sup summary{text-decoration:none;font-family:var(--pix);font-size:.8rem;line-height:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.top .ghost:hover,.sup summary:hover{background:var(--chip)}
+.sup{position:relative}
+.sup summary{list-style:none;user-select:none}
+.sup summary::-webkit-details-marker{display:none}
+.sup .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:min(270px,calc(100vw - 40px));background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:6px}
+.sup .menu a{display:block;padding:10px 12px;border-radius:12px;font-size:.8rem}
+.sup .menu a:hover,.sup .menu a:focus-visible{background:var(--chip)}
+.sup .menu b,.sup .menu span{display:block}
+.sup .menu span{font-size:.68rem;color:var(--mute)}
+@media(max-width:640px){.sup .menu{right:auto;left:0}}
+/* phones: the site name on one line, the three buttons together on the next */
+@media(max-width:640px){.wrap{padding:0 16px} .top{padding:10px 0;row-gap:4px} .top .grp{margin-left:0;gap:6px} .top .ghost,.sup summary{font-size:.68rem;padding:8px 12px} .top a.play{font-size:.68rem;padding:9px 13px}}
+h1,h2,.pixel{font-family:var(--pix);font-weight:700;letter-spacing:.03em;line-height:1.25}
+h1{font-size:clamp(1.8rem,6vw,2.8rem);margin:36px 0 8px}
+.lead{color:var(--mute);font-size:1.1rem;margin:0 0 22px;max-width:60ch}
+h2{font-size:1.35rem;margin:54px 0 14px}
+p{max-width:68ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.bio{padding:24px 26px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
+.bio p{margin:0;font-size:1.1rem}
+/* the sketches: every picture found in about/sketches/ (sketch-1, sketch-2, ...), in a grid */
+.sketches{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0}
+.sketches button{display:block;width:100%;padding:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in}
+.sketches button:hover,.sketches button:focus-visible{border-color:var(--ink)}
+.sketches img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.soon{color:var(--mute);font-family:var(--pix);font-size:.8rem}
+dialog{max-width:min(96vw,1200px);max-height:94vh;padding:0;border:0;border-radius:12px;background:var(--surface);overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{display:block;max-width:min(96vw,1200px);max-height:94vh;width:auto;height:auto;border-radius:12px;cursor:zoom-out}
+dialog button{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:400 1.4rem/1 var(--body);cursor:pointer}
+@media(max-width:640px){dialog button{top:8px;right:8px}}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.games a{display:block;margin:0;text-decoration:none}
+.games a:hover,.games a:focus-visible{border-color:var(--ink)}
+.games b{display:block;font-family:var(--pix);font-size:1rem;margin-bottom:4px}
+.games span{color:var(--mute);font-size:.95rem}
+.games i{font-style:normal;font-family:var(--pix);font-size:.6rem;background:var(--chip);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.help{display:flex;gap:12px;flex-wrap:wrap}
+.help a{font-family:var(--pix);font-size:.8rem;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px}
+.help a:hover{background:var(--chip)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--mute);font-size:.8rem}
+@media(max-width:640px){body{font-size:16px} .bio{padding:20px} .games{grid-template-columns:1fr} .sketches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+form{display:grid;gap:16px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend,.lab{display:block;font-family:var(--pix);font-size:.8rem;margin-bottom:8px}
+.pick{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.pick input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+input[type=email]{width:100%;font:inherit;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button.go{justify-self:start;font-family:var(--pix);font-size:.85rem;border:0;border-radius:999px;padding:13px 22px;background:var(--ink);color:var(--bg);cursor:pointer}
+button.go:disabled{opacity:.5}
+#msg{margin:0}#msg:empty{display:none}
+/* store */
+.products{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.product{display:flex;flex-direction:column;gap:12px;margin:0;text-align:center}
+.product h2{margin:0;font-size:1.15rem}
+.product p{margin:0;color:var(--mute);font-size:.95rem}
+.shot{align-self:center;background:#1b1b19;border-radius:22px;padding:9px}
+:root[data-theme="slimedark"] .shot{border:1.5px solid #55534b}
+.shot img{display:block;width:150px;border-radius:13px;height:auto}
+.price{font-family:var(--pix);font-size:1.3rem;color:var(--ink)!important}
+.tag{align-self:center;font-family:var(--pix);font-size:.65rem;background:var(--chip);border-radius:99px;padding:3px 10px}
+.buybox{margin-top:auto;display:grid;gap:8px}
+.buybox a.go{justify-self:stretch;text-align:center;text-decoration:none;font-family:var(--pix);font-size:.85rem;border-radius:999px;padding:13px 22px;background:var(--ink);color:var(--bg)}
+.buybox form{gap:8px}.buybox label{font-size:.85rem;font-weight:700}
+.buybox button.go{justify-self:stretch}
+.buybox [role=status]{font-size:.85rem;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-family:var(--pix);font-size:.7rem}
+details.q{border-bottom:1px solid var(--line);padding:12px 0}
+details.q summary{cursor:pointer;font-weight:700}
+@media(max-width:640px){.products{grid-template-columns:1fr}table{font-size:.85rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Site">
+  <a href="../index.html">← Squishy Pixel Studios</a>
+  <div class="grp">
+    <details class="sup">
+      <summary>Support ▾</summary>
+      <div class="menu">
+        <a href="mailto:cs@squishypixelstudios.com"><b>Email us</b><span>cs@squishypixelstudios.com</span></a>
+        <a href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener"><b>Reddit</b><span>r/squishypixelstudios</span></a>
+      </div>
+    </details>
+    <a class="ghost" href="../donate/index.html">Donate</a>
+    <a class="play" href="../index.html#update">Update device</a>
+  </div>
+</nav>
+
+<main>
+<h1>Lil Fella</h1>
+<p class="lead">A tiny pocket pet on a real touchscreen. Feed it, play with it, and watch it grow. No app, no account, and its WiFi and Bluetooth stay off.</p>
+<p><a href="../play/index.html">Try the game free in your browser first →</a></p>
+
+<div class="products" id="products"></div>
+
+<h2>Which one?</h2>
+<div class="card"><table>
+<tr><td></td><th>LCD 1.83″</th><th>AMOLED 1.8″</th></tr>
+<tr><th>Screen</th><td>IPS LCD</td><td>AMOLED</td></tr>
+<tr><th>Size (W × H × D)</th><td>38 × 44 × 19 mm<br>about 1.5 × 1.75 × 0.75 in</td><td>48 × 44 × 13 mm<br>about 1.9 × 1.75 × 0.5 in</td></tr>
+<tr><th>Game picture</th><td colspan="2">About 29 × 35 mm on both, in four shades of grey. The game is the same.</td></tr>
+</table></div>
+
+<h2>Good to know</h2>
+<ul>
+<li>Touchscreen play. PWR and BOOT buttons turn the screen on and off.</li>
+<li>3.7 V 400 mAh rechargeable battery. About 16 hours of active play on full settings; 2 days or more with lower settings and lighter use.</li>
+<li>USB-C for charging and updates. <b>Cable not included.</b> Updating needs a data cable, not a charge-only one.</li>
+<li>Built-in clock, so your pet keeps its own bedtime.</li>
+<li><a href="../index.html#update">Free game updates</a> from your browser. Your pet's save is kept.</li>
+<li><a href="https://github.com/SquishyPixelStudios/lilfella" target="_blank" rel="noopener">Open-source software</a>.</li>
+</ul>
+
+<h2>Questions</h2>
+<details class="q"><summary>Do I need a phone or an app?</summary><p>No. Everything happens on the device.</p></details>
+<details class="q"><summary>How do I learn to play?</summary><p>Your Lil Fella starts with lessons, and there is a <a href="../instructions/index.html">how-to-play page</a>.</p></details>
+<details class="q"><summary>Where do I ask about an order?</summary><p>Email <a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a>.</p></details>
+<div id="policies"></div>
+</main>
+
+<footer>© 2026 Squishy Pixel Studios. All Rights Reserved.</footer>
+</div>
+<script>
+(function(){
+  /* ===== EDIT THIS TO RUN THE STORE =====
+     For each model: price is the text shown ('$00.00'), buy is its checkout link (for example a Stripe Payment Link).
+     A model is on sale only when inStock is true AND it has a price and a buy link; otherwise it shows Sold out
+     and the back-in-stock sign-up. Stock itself is counted by the checkout service: turn inStock off when you run out.
+     SHIPPING and RETURNS appear under Questions once you write them. */
+  var MODELS=[
+    {name:'LCD 1.83″',board:'ESP32-S3-Touch-LCD-1.83',note:'Narrower and a bit thicker.',img:'hungry.png',price:'$45',buy:'',inStock:false},
+    {name:'AMOLED 1.8″',board:'ESP32-S3-Touch-AMOLED-1.8',note:'Slimmer, with an AMOLED screen.',img:'gift.png',price:'$65',buy:'',inStock:false}
+  ];
+  var SHIPPING='',RETURNS='';
+
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeD6iTB5kHgQl9HymXMxfXJ5o1f-gp6E7TqPfV34-tHYmthDw/formResponse';/* "Lil Fella back in stock", same as the home page */
+  var MAIL='<a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a>';
+  var box=document.getElementById('products');
+  MODELS.forEach(function(m,i){
+    var on=m.inStock&&m.price&&m.buy,el=document.createElement('section');el.className='card product';
+    el.innerHTML='<div class="shot"><img alt="Lil Fella game screen" src="img/'+m.img+'"></div>'
+      +'<h2>'+m.name+'</h2>'+(on?'':'<span class="tag">Sold out</span>')
+      +'<p>'+m.note+'<br><small>'+m.board+'</small></p>'+(m.price?'<p class="price">'+m.price+'</p>':'')
+      +'<div class="buybox">'+(on?'<a class="go" href="'+m.buy+'">Buy '+m.name+'</a>'
+      :'<form><label for="e'+i+'">Get an email when we have more</label><input type="email" id="e'+i+'" required autocomplete="email" placeholder="you@example.com"><input type="text" class="honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><button class="go" type="submit">Notify me</button><p role="status"></p></form>')+'</div>';
+    box.appendChild(el);
+  });
+  box.addEventListener('submit',function(e){e.preventDefault();
+    var f=e.target,inp=f.querySelector('input[type=email]'),btn=f.querySelector('button'),msg=f.querySelector('[role=status]'),em=inp.value.trim();
+    if(!em||f.querySelector('.honey').value)return;
+    btn.disabled=true;msg.textContent='Sending…';
+    var ac=new AbortController(),giveUp=setTimeout(function(){ac.abort()},20000);
+    fetch(FORM,{method:'POST',mode:'no-cors',signal:ac.signal,body:new URLSearchParams({'entry.1929408605':em})})
+      .then(function(){inp.value='';msg.textContent='Thanks! We’ll email you when we have more.'})
+      .catch(function(){msg.innerHTML='That didn’t go through. Please email '+MAIL+' instead.'})
+      .then(function(){clearTimeout(giveUp);btn.disabled=false})});
+  [['Shipping',SHIPPING],['Returns',RETURNS]].forEach(function(p){if(!p[1])return;
+    var d=document.createElement('details');d.className='q';d.innerHTML='<summary>'+p[0]+'</summary><p>'+p[1]+'</p>';document.getElementById('policies').appendChild(d)});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "022dbdc4202b411680f10499d4678770"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
