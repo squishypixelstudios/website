@@ -83,6 +83,7 @@ button.go:disabled{opacity:.5}
 /* the two side buttons (PWR and BOOT), on the right edge where the Waveshare case has them */
 .shot::before,.shot::after{content:"";position:absolute;left:100%;width:6px;height:26px;border-radius:0 5px 5px 0;background:#1b1b19;top:20%}
 .shot::after{top:auto;bottom:20%}
+.amoled .shot::before,.amoled .shot::after{width:4px;border-radius:0 3px 3px 0}/* slimmer, like its case */
 :root[data-theme="slimedark"] .shot::before,:root[data-theme="slimedark"] .shot::after{background:#55534b;margin-left:1px}
 .shot img{display:block;width:150px;border-radius:13px;height:auto}
 .price{font-family:var(--pix);font-size:1.3rem;color:var(--ink)!important}
@@ -168,7 +169,7 @@ details.q summary{cursor:pointer;font-weight:700}
   var MAIL='<a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a>';
   var box=document.getElementById('products');
   MODELS.forEach(function(m,i){
-    var on=m.inStock&&m.price&&m.buy,el=document.createElement('section');el.className='card product';
+    var on=m.inStock&&m.price&&m.buy,el=document.createElement('section');el.className='card product '+m.model.toLowerCase();
     el.innerHTML='<div class="shot"><img alt="Lil Fella game screen" src="img/'+m.img+'"></div>'
       +'<h2>'+m.name+'</h2>'+(on?'':'<span class="tag">Sold out</span>')
       +'<p>'+m.note+'</p>'+(m.price?'<p class="price">'+m.price+'</p>':'')
