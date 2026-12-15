@@ -17,7 +17,7 @@ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bott
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:.9rem;line-height:1.5;transition:background .3s,color .3s}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-right:auto;letter-spacing:-.01em}
+.logo{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-right:auto;letter-spacing:-.01em;color:inherit;text-decoration:none}
 .logo i{width:22px;height:22px;background:var(--accent);border-radius:8px;display:inline-block}
 nav{display:flex;gap:6px;flex-wrap:wrap;background:var(--surface);padding:5px;border-radius:999px;border:1.5px solid var(--line)}
 nav>a,.navbtn,.btn{font:inherit;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--mute);padding:8px 16px;border-radius:999px;border:0;background:none;cursor:pointer}
@@ -28,6 +28,8 @@ nav a.on{background:var(--accent);color:var(--onaccent)}
 .btn.primary{background:var(--accent);color:var(--onaccent);padding:12px 22px;font-size:1rem;box-shadow:var(--shadow)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
 #updBtn{white-space:nowrap;font-size:.75rem}#updBtn.on{background:var(--accent2)}
+.ver:not(:empty){white-space:nowrap;margin-left:.6em;font-size:.85em;opacity:.65}
+.hero .row.cta .ver:not(:empty){display:block;width:100%;margin:2px 0 0}
 .buy{position:relative;display:inline-block}
 .menu{position:absolute;top:calc(100% + 8px);right:0;min-width:270px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:8px;box-shadow:var(--shadow);display:none;z-index:30}
 .menu.open{display:block}
@@ -38,6 +40,7 @@ a.item:hover,a.item:focus-visible{background:var(--accent2)}
 .notify{margin:4px 6px 2px;padding:10px;border-radius:12px;background:var(--accent2);font-size:.75rem;display:grid;gap:8px}
 .notify label{font-weight:700}
 .notify-row{display:flex;gap:6px}
+.notify select{font:inherit;font-size:16px;padding:8px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%}
 .notify input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 .notify .btn.primary{padding:8px 14px;font-size:.8rem;box-shadow:none;white-space:nowrap}
 .notify-msg{margin:0;color:var(--ink)}.notify-msg a{color:var(--ink)}.notify-msg:empty{display:none}
@@ -149,10 +152,11 @@ select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var
  .card dl{grid-template-columns:1fr;gap:2px}
  .card dd{margin-bottom:10px}
 }
-@media(max-width:480px){#updBtn{white-space:normal;width:min-content;text-align:center;line-height:1.3;padding:5px 10px;flex:none}}
+@media(max-width:480px){#updBtn{white-space:normal;width:min-content;text-align:center;line-height:1.3;padding:5px 10px;flex:none}#updBtn .ver{display:block;margin:0}}
+@media(max-width:360px){header{gap:6px;padding:10px}.logo{font-size:.6rem;gap:5px}.logo i{display:none}}
 /* the four buttons under the title: a 2 x 2 grid, all the same size */
 .hero .row.cta{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;width:min(440px,100%);margin-inline:auto}
-.hero .row.cta .btn{display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.35;padding:13px 10px;border:1.5px solid var(--line)}
+.hero .row.cta .btn{flex-direction:column;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.35;padding:13px 10px;border:1.5px solid var(--line)}
 .hero .row.cta .btn.primary{border-color:var(--accent)}
 @media(max-width:480px){.hero .row.cta .btn{font-size:.75rem}}
 .site-foot{max-width:1000px;margin:0 auto;padding:22px 20px 96px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:.75rem}
@@ -171,7 +175,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
 </head>
 <body>
 <header>
-  <div class="logo"><i></i>Squishy Pixel Studios</div>
+  <a class="logo" href="#lilfella" onclick="scrollTo(0,0)"><i></i>Squishy Pixel Studios</a>
   <!-- On large screens these sit in the header row as they are; on phones and tablets they are the list the Menu button opens -->
   <div class="links" id="links">
   <nav id="nav">
@@ -195,7 +199,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   </div>
   <a class="btn ghost" id="donBtn" href="donate/index.html">Donate</a>
   </div>
-  <a class="btn ghost" id="updBtn" href="#update">Update device</a>
+  <a class="btn ghost" id="updBtn" href="#update">Update device<span class="ver"></span></a>
   <div class="buy">
     <button class="btn primary" id="buyBtn" data-menu="menu" aria-haspopup="true" aria-expanded="false">Buy<span class="buy-long"> Lil Fella</span> ▾</button>
     <div class="menu" id="menu">
@@ -205,6 +209,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
       <!-- BACK-IN-STOCK SIGN-UP: sent in the background to our Google Form, which keeps each sign-up in its Responses and emails a notice to cs@squishypixelstudios.com (see the script at the bottom) -->
       <form class="notify" id="notify">
         <label for="notifyEmail">Get an email when we have more in stock</label>
+        <select id="notifyModel" aria-label="Which model"><option value="">LCD or AMOLED</option><option value="LCD">LCD only</option><option value="AMOLED">AMOLED only</option></select>
         <div class="notify-row"><input type="email" id="notifyEmail" required autocomplete="email" placeholder="you@example.com"><input type="text" id="notifyHoney" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Notify me</button></div>
         <p class="notify-msg" id="notifyMsg" role="status"></p>
       </form>
@@ -222,7 +227,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
         <p class="lead">A tiny pocket pet. Feed it, play with it, and watch it grow!</p>
         <div class="row cta">
           <a class="btn primary" href="store/index.html">Buy Lil Fella</a>
-          <a class="btn ghost" href="#update">Update device</a>
+          <a class="btn ghost" href="#update">Update device<span class="ver"></span></a>
           <a class="btn ghost" href="instructions/index.html">How to play</a>
           <a class="btn ghost" href="tree/index.html">Evolution tree</a>
         </div>
@@ -260,7 +265,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   <section class="view" id="v-update">
     <div class="panel">
       <span class="badge">Updater</span>
-      <h1 style="font-size:clamp(2rem,5vw,3rem)">Update your Lil Fella</h1>
+      <h1 style="font-size:clamp(2rem,5vw,3rem)">Update your Lil Fella<span id="verTitle"></span></h1>
       <p class="lead">Plug in your device and install the latest version straight from your browser.</p>
       <ol class="steps">
         <li>Connect your Lil Fella to your computer with a data-enabled USB-C cable (not included). A charge-only cable won’t work.</li>
@@ -269,11 +274,11 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
         <li>Wait for it to finish, and keep the cable plugged in until it does. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
       </ol>
       <div class="row" style="margin-top:0">
-        <select id="model"><option value="lcd183" selected>ESP32-S3-Touch-LCD-1.83 (Black)</option><option value="amoled18">ESP32-S3-Touch-AMOLED-1.8 (Black)</option></select>
+        <select id="model"><option value="lcd183" selected>LCD (38 × 44 × 19 mm)</option><option value="amoled18">AMOLED (48 × 44 × 13 mm)</option></select>
         <button class="btn primary" id="installBtn">Update device</button>
       </div>
       <p class="status" id="flashMsg" role="status"></p>
-      <p class="status">Latest version: v1.1.7 · Works in Chrome or Edge on desktop. The USB-C cable is not included and must be data-enabled: if the port doesn’t show up, try another cable (some only charge).</p>
+      <p class="status"><span id="verLine"></span>Works in Chrome or Edge on desktop. The USB-C cable is not included and must be data-enabled: if the port doesn’t show up, try another cable (some only charge).</p>
     </div>
   </section>
 </main>
@@ -316,13 +321,13 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   if(location.hash==='#store')location.replace('store/index.html');/* old links to the store */
   /* the sign-up goes to the "Lil Fella back in stock" Google Form; the page never leaves. Google does not let another site read its reply, so only a request that could not be sent shows as a failure */
   document.getElementById('notify').onsubmit=function(e){e.preventDefault();
-    var f=this,inp=document.getElementById('notifyEmail'),btn=f.querySelector('button'),msg=document.getElementById('notifyMsg'),em=inp.value.trim();
+    var f=this,inp=document.getElementById('notifyEmail'),btn=f.querySelector('button'),msg=document.getElementById('notifyMsg'),em=inp.value.trim(),model=document.getElementById('notifyModel').value;
     if(!em)return;
     btn.disabled=true;msg.textContent='Sending…';
     var ac=new AbortController(),giveUp=setTimeout(function(){ac.abort()},20000);/* the form service can hang: give up after 20 s and show the email address */
     if(document.getElementById('notifyHoney').value){clearTimeout(giveUp);btn.disabled=false;return}/* a bot filled the hidden box */
     fetch('https://docs.google.com/forms/d/e/1FAIpQLSeD6iTB5kHgQl9HymXMxfXJ5o1f-gp6E7TqPfV34-tHYmthDw/formResponse',{method:'POST',mode:'no-cors',signal:ac.signal,
-      body:new URLSearchParams({'entry.1929408605':em})})
+      body:new URLSearchParams(model?{'entry.1929408605':em,'entry.502293257':model}:{'entry.1929408605':em})})
       .then(function(){inp.value='';msg.textContent='Thanks! We’ll email you when we have more.'})
       .catch(function(){msg.innerHTML='That didn’t go through. Please email <a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a> instead.'})
       .then(function(){clearTimeout(giveUp);btn.disabled=false})};
@@ -370,6 +375,16 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
     if(done)say('All done! Your Lil Fella is restarting on v'+man.version+', with your pet as you left it.');
     inst.disabled=model.disabled=false;
   };
+  /* The version shown on the Update device buttons and the updater comes from the chosen model's manifest (what would be installed), so a release needs no edit here. */
+  async function showVersion(){
+    var picked=model.value,v='';
+    try{var r=await fetch('firmware/manifest-'+picked+'.json',{cache:'no-cache'});if(r.ok)v=(await r.json()).version||''}catch(e){}
+    if(picked!==model.value)return;/* another model was picked while this one loaded */
+    document.querySelectorAll('.ver').forEach(function(el){el.textContent=v?'v'+v:''});
+    document.getElementById('verTitle').textContent=v?' to version '+v:'';
+    document.getElementById('verLine').textContent=v?'Latest version: v'+v+' · ':'';
+  }
+  model.addEventListener('change',showVersion);showVersion();
   var sw=document.getElementById('sw');
   function theme(t){document.documentElement.dataset.theme=t;sw.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});try{localStorage.setItem('sp-theme4',t)}catch(e){}if(window.lfBoard)window.lfBoard(t==='slimedark')}
   sw.querySelectorAll('button').forEach(function(b){b.onclick=function(){theme(b.dataset.t)}});
