@@ -204,8 +204,8 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   <div class="buy">
     <button class="btn primary" id="buyBtn" data-menu="menu" aria-haspopup="true" aria-expanded="false">Buy<span class="buy-long"> Lil Fella</span> ▾</button>
     <div class="menu" id="menu">
-      <div class="item"><b>LCD version: $45 <i class="out">3 in stock</i></b></div>
-      <div class="item"><b>AMOLED version: $60 <i class="out">1 in stock</i></b></div>
+      <div class="item"><b>LCD version: $45 <i class="out" data-stock="LCD" hidden></i></b></div>
+      <div class="item"><b>AMOLED version: $60 <i class="out" data-stock="AMOLED" hidden></i></b></div>
       <a class="item" href="store/index.html"><b>Visit the store →</b></a>
       <!-- BACK-IN-STOCK SIGN-UP: sent in the background to our Google Form, which keeps each sign-up in its Responses and emails a notice to cs@squishypixelstudios.com (see the script at the bottom) -->
       <form class="notify" id="notify">
@@ -223,7 +223,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   <section class="view" id="v-lilfella">
     <div class="hero">
       <div>
-        <a class="badge" href="store/index.html">In stock now</a>
+        <a class="badge" id="stockBadge" href="store/index.html">Visit the store</a>
         <h1>Lil Fella</h1>
         <p class="lead">A tiny pocket pet. Feed it, play with it, and watch it grow!</p>
         <div class="row cta">
@@ -322,6 +322,10 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   document.addEventListener('click',function(e){if(links.classList.contains('open')&&links.contains(e.target))return;closeMenus(null)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus(null)});
   if(location.hash==='#store')location.replace('store/index.html');/* old links to the store */
+  /* how many are left, from Stripe by way of worker/stock.js; if it can't be reached, no counts are shown */
+  fetch('https://lilfella-stock.bdamage.workers.dev/').then(function(r){return r.ok?r.json():{}}).then(function(n){
+    document.querySelectorAll('[data-stock]').forEach(function(el){var c=n[el.dataset.stock];if(typeof c!=='number')return;el.textContent=c?c+' in stock':'Sold out';el.hidden=false});
+    if(typeof n.LCD==='number'&&typeof n.AMOLED==='number')document.getElementById('stockBadge').textContent=n.LCD+n.AMOLED?'In stock now':'Sold out'}).catch(function(){});
   /* the sign-up goes to the "Lil Fella back in stock" Google Form; the page never leaves. Google does not let another site read its reply, so only a request that could not be sent shows as a failure */
   document.getElementById('notify').onsubmit=function(e){e.preventDefault();
     var f=this,inp=document.getElementById('notifyEmail'),btn=f.querySelector('button'),msg=document.getElementById('notifyMsg'),em=inp.value.trim(),model=document.getElementById('notifyModel').value;
