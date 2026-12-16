@@ -204,8 +204,9 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   <div class="buy">
     <button class="btn primary" id="buyBtn" data-menu="menu" aria-haspopup="true" aria-expanded="false">Buy<span class="buy-long"> Lil Fella</span> ▾</button>
     <div class="menu" id="menu">
-      <div class="item"><b>LCD version: $45 <i class="out" data-stock="LCD" hidden></i></b></div>
-      <div class="item"><b>AMOLED version: $60 <i class="out" data-stock="AMOLED" hidden></i></b></div>
+      <!-- the two checkout links below are also in store/index.html MODELS: change both together -->
+      <a class="item" data-buy="LCD" href="https://buy.stripe.com/3cI00jb5F6TMgeIdMD1oI01"><b>LCD version: $45 <i class="out" data-stock="LCD" hidden></i></b></a>
+      <a class="item" data-buy="AMOLED" href="https://buy.stripe.com/cNi4gz8XxdiaaUocIz1oI02"><b>AMOLED version: $60 <i class="out" data-stock="AMOLED" hidden></i></b></a>
       <a class="item" href="store/index.html"><b>Visit the store →</b></a>
       <!-- BACK-IN-STOCK SIGN-UP: sent in the background to our Google Form, which keeps each sign-up in its Responses and emails a notice to cs@squishypixelstudios.com (see the script at the bottom) -->
       <form class="notify" id="notify">
@@ -325,6 +326,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   /* how many are left, from Stripe by way of worker/stock.js; if it can't be reached, no counts are shown */
   fetch('https://lilfella-stock.bdamage.workers.dev/').then(function(r){return r.ok?r.json():{}}).then(function(n){
     document.querySelectorAll('[data-stock]').forEach(function(el){var c=n[el.dataset.stock];if(typeof c!=='number')return;el.textContent=c?c+' in stock':'Sold out';el.hidden=false});
+    document.querySelectorAll('[data-buy]').forEach(function(a){if(n[a.dataset.buy]===0)a.href='store/index.html'});/* sold out: the store page has the sign-up */
     if(typeof n.LCD==='number'&&typeof n.AMOLED==='number')document.getElementById('stockBadge').textContent=n.LCD+n.AMOLED?'In stock now':'Sold out'}).catch(function(){});
   /* the sign-up goes to the "Lil Fella back in stock" Google Form; the page never leaves. Google does not let another site read its reply, so only a request that could not be sent shows as a failure */
   document.getElementById('notify').onsubmit=function(e){e.preventDefault();

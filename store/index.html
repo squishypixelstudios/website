@@ -159,7 +159,8 @@ details.q summary{cursor:pointer;font-weight:700}
      A model is on sale only when inStock is true AND it has a price and a buy link; otherwise it shows Sold out
      and the back-in-stock sign-up. How many are left comes from STOCK (worker/stock.js), which reads each Stripe payment link's limit:
      a model shows Sold out by itself at zero. To restock, raise the limit in Stripe. If STOCK can't be reached, no count is shown.
-     SHIPPING and RETURNS appear under Questions once you write them. */
+     SHIPPING and RETURNS appear under Questions once you write them.
+     The buy links are also in the Buy menu of ../index.html: change both together. */
   var MODELS=[
     {name:'LCD 1.83″',model:'LCD',note:'LCD screen, and a bit thicker.',img:'hungry.png',price:'$45',buy:'https://buy.stripe.com/3cI00jb5F6TMgeIdMD1oI01',inStock:true},
     {name:'AMOLED 1.8″',model:'AMOLED',note:'Slimmer, with an upgraded AMOLED screen.',img:'gift.png',price:'$60',buy:'https://buy.stripe.com/cNi4gz8XxdiaaUocIz1oI02',inStock:true}
