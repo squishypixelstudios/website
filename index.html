@@ -463,7 +463,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   var ac=null,master=null,sound=false,takes={};   // sound starts off: the Sound button under the game turns it on
   function audioOn(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createDynamicsCompressor();master.connect(ac.destination)}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
   function take(id){var l=takes[id]||(takes[id]=[]);if(l.length<3){var n=X.snd_render(id,32000,(Math.random()*0x7fffffff)|1);if(!n)return null;var b=ac.createBuffer(1,n,32000);b.getChannelData(0).set(new Float32Array(X.memory.buffer,X.snd_buf(),n));l.push(b);return b}return l[(Math.random()*l.length)|0]}
-  function play(code){if(!ac||!sound)return;var id=code&255,vol=(code>>8)||4,b=take(id);if(!b)return;var src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;g.gain.value=[0,.03,.065,.125,.25,.45][vol>5?5:vol];src.connect(g);g.connect(master);src.start()}
+  function play(code){if(!ac||!sound)return;var id=(code&255)|((code>>16)<<8),vol=((code>>8)&255)||4,b=take(id);if(!b)return;var src=ac.createBufferSource(),g=ac.createGain();src.buffer=b;g.gain.value=[0,.03,.065,.125,.25,.45][vol>5?5:vol];src.connect(g);g.connect(master);src.start()}
   var snd=document.getElementById('snd');
   snd.addEventListener('click',function(){audioOn();sound=!sound;snd.textContent=sound?'Sound on':'Sound off';snd.setAttribute('aria-pressed',sound?'true':'false')});
   var t0=performance.now();

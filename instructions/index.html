@@ -219,7 +219,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
     <tr><th scope="row">MESSY</th><td>Poop on the floor, or three or more in the box.</td><td>Clean</td></tr>
     <tr><th scope="row">SLEEPY</th><td>Asleep with the light on.</td><td>Light off</td></tr>
     <tr><th scope="row">SICK</th><td>One or more sicknesses (SICK X2 means two).</td><td>Medicine, one dose each</td></tr>
-    <tr><th scope="row">UPSET</th><td>Trust is low.</td><td>Keep them fed, clean and happy; pet them</td></tr>
+    <tr><th scope="row">UPSET</th><td>Less than one trust heart is left. It goes once trust is back to 1 heart.</td><td>Keep them fed, clean and happy; pet them</td></tr>
     <tr><th scope="row">CLOCK?</th><td>The morning after you woke them three times in one night.</td><td>Tap it and set the clock</td></tr>
   </tbody>
 </table>
@@ -304,8 +304,9 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
     <tr><td><strong>Journal</strong></td><td>Every look you’ve raised, by stage.</td></tr>
     <tr><td><strong>Clock</strong></td><td>Set the date and time.</td></tr>
     <tr><td><strong>About</strong></td><td>Who made the game, and the version.</td></tr>
-    <tr><th scope="row" rowspan="2">3</th><td><strong>New blob</strong></td><td>Starts over with a new blob. Your current fella is gone.</td></tr>
+    <tr><th scope="row" rowspan="3">3</th><td><strong>New blob</strong></td><td>Starts over with a new blob. Your current fella is gone.</td></tr>
     <tr><td><strong>Erase everything</strong></td><td>Removes every fella, your old friends and all settings.</td></tr>
+    <tr><td><strong>Battery</strong></td><td>The battery level. Tap it for details since the device started.</td></tr>
   </tbody>
 </table>
 
@@ -314,6 +315,8 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
   <li>Lil Fella runs on a <strong>3.7 V, 400 mAh</strong> battery.</li>
   <li><strong>Charge it over USB-C.</strong> The USB-C cable is not included. Any USB-C cable charges it; for updates it must be a data-enabled one.</li>
   <li>The Meter’s first page shows the charge, with a <span class="k">+</span> while it’s charging.</li>
+  <li><span class="k">LOW BATTERY</span> scrolls across the home screen at 14%, again at 9% and again at 4%.</li>
+  <li>Plugging in the charger should not wake a screen that has timed out.</li>
   <li>To make a charge last longer, use a shorter <strong>Auto off</strong>, a lower <strong>Brightness</strong>, or turn the screen off with PWR or BOOT. On an AMOLED screen, <strong>AMOLED</strong> mode uses less power too.</li>
 </ul>
 
