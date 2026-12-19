@@ -4,9 +4,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Squishy Pixel Studios</title>
+<title>Lil Fella: a pixel-art virtual pet for your pocket · Squishy Pixel Studios</title>
 <meta name="claude:search" content="Preview of the Squishy Pixel Studios website: a pixel-art studio site for the Lil Fella pocket pet, with the game playable right on the home page, an instructions page, an evolution tree, device specs and a firmware updater. Also links the Future vs Fantasy beta game.">
 <meta name="copyright" content="© 2026 Squishy Pixel Studios. All Rights Reserved.">
+<meta name="description" content="Raise a Lil Fella, a pixel-art virtual pet. Play free in your browser, or carry it as a pocket-sized, rechargeable touchscreen device.">
+<link rel="canonical" href="https://squishypixelstudios.com/">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:site_name" content="Squishy Pixel Studios">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://squishypixelstudios.com/">
+<meta property="og:title" content="Lil Fella: a pixel-art virtual pet for your pocket · Squishy Pixel Studios">
+<meta property="og:description" content="Raise a Lil Fella, a pixel-art virtual pet. Play free in your browser, or carry it as a pocket-sized, rechargeable touchscreen device.">
+<meta property="og:image" content="https://squishypixelstudios.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lil Fella: a pixel-art virtual pet for your pocket">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://squishypixelstudios.com/#site",
+   "name": "Squishy Pixel Studios",
+   "url": "https://squishypixelstudios.com/",
+   "publisher": {
+    "@id": "https://squishypixelstudios.com/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://squishypixelstudios.com/#org",
+   "name": "Squishy Pixel Studios",
+   "url": "https://squishypixelstudios.com/",
+   "logo": "https://squishypixelstudios.com/img/icon-192.png",
+   "email": "cs@squishypixelstudios.com",
+   "sameAs": [
+    "https://github.com/SquishyPixelStudios",
+    "https://www.reddit.com/r/squishypixelstudios/"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Lil Fella",
+   "url": "https://squishypixelstudios.com/",
+   "description": "Raise a Lil Fella, a pixel-art virtual pet. Play free in your browser, or carry it as a pocket-sized, rechargeable touchscreen device.",
+   "gamePlatform": "Web browser",
+   "applicationCategory": "Game",
+   "operatingSystem": "Any",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://squishypixelstudios.com/#org",
+    "name": "Squishy Pixel Studios"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "image": "https://squishypixelstudios.com/img/share.png"
+  }
+ ]
+}
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
 <style>
 /* Two looks, matching the two Lil Fella screens: LCD (light, the default) and AMOLED (dark) */
@@ -228,6 +291,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
         <a class="badge" id="stockBadge" href="store/index.html">Visit the store</a>
         <h1>Lil Fella</h1>
         <p class="lead">A digital pocket pet !</p>
+        <p class="lead">Raise a pixel-art virtual pet, free in your browser or on its own pocket-sized device.</p>
         <div class="row cta">
           <a class="btn primary" href="store/index.html">Buy Lil Fella</a>
           <a class="btn ghost" href="#update">Update device<span class="ver"></span></a>
@@ -245,7 +309,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
     </div>
     <div class="specs">
       <h2><a href="store/index.html">Available as a mobile, battery powered, rechargeable device!</a></h2>
-      <p class="lead">A pocket-sized touchscreen pet. Everything is touch to play: tap the icons to feed, play, clean and more. There are two physical side buttons, PWR and BOOT, which turn the screen on and off.</p>
+      <p class="lead">A pocket-sized virtual pet with a touchscreen. Everything is touch to play: tap the icons to feed, play, clean and more. There are two physical side buttons, PWR and BOOT, which turn the screen on and off.</p>
       <div class="card">
         <h3>Both models</h3>
         <dl>
@@ -280,7 +344,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
           </div>
           <p class="status" id="flashMsg" role="status" style="margin-top:8px;min-height:0"></p></div></li>
         <li><div class="stepbody">A window opens listing the available ports. Select <b>USB JTAG/serial debug unit</b> (that’s your Lil Fella) and press <b>Connect</b>. Your COM number may differ. If you don’t see it, try another cable or unplug and replug the device.
-          <div style="margin-top:12px"><img src="instructions/img/update-port-picker.png" alt="The port list in Chrome with USB JTAG/serial debug unit highlighted" style="max-width:100%;width:420px;height:auto;border-radius:10px;border:1px solid var(--mute)"></div></div></li>
+          <div style="margin-top:12px"><img src="instructions/img/update-port-picker.png" alt="The port list in Chrome with USB JTAG/serial debug unit highlighted" width="547" height="108" loading="lazy" style="max-width:100%;width:420px;height:auto;border-radius:10px;border:1px solid var(--mute)"></div></div></li>
         <li><div class="stepbody">Wait for it to finish, and keep the cable plugged in until it does. Your Lil Fella restarts on the new version, and your pet’s save is kept.</div></li>
       </ol>
       <p class="status"><span id="verLine"></span>Works in Chrome or Edge on desktop. The USB-C cable is not included and must be data-enabled: if the port doesn’t show up, try another cable (some only charge).</p>
