@@ -71,7 +71,8 @@ a.badge:hover,a.badge:focus-visible{background:var(--accent);color:var(--onaccen
 .panel{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:30px;margin-top:24px;box-shadow:var(--shadow)}
 :is(.card,.panel){background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
-.steps li{counter-increment:s;display:flex;gap:14px;align-items:center}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+.stepbody{flex:1;min-width:0;padding-top:6px}
 .steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-weight:800}
 select{font:inherit;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 #news{margin-top:18px;border-top:1.5px solid var(--line);padding-top:14px}#news h3{margin:0 0 8px}#news ul{margin:0;padding-left:20px;display:grid;gap:6px;font-family:var(--body);letter-spacing:0;font-size:.92rem;line-height:1.45}
@@ -270,18 +271,18 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
       <h1 style="font-size:clamp(2rem,5vw,3rem)">Update your Lil Fella<span id="verTitle"></span></h1>
       <p class="lead">Plug in your device and install the latest version straight from your browser.</p>
       <ol class="steps">
-        <li>Connect your Lil Fella to your computer with a data-enabled USB-C cable (not included). A charge-only cable won’t work.</li>
-        <li>Choose your device model below.</li>
-        <li>Press Update device. In the window that opens, select <b>USB JTAG/serial debug unit</b> (that’s your Lil Fella) and press Connect.</li>
-        <li>Wait for it to finish, and keep the cable plugged in until it does. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
+        <li><div class="stepbody">Connect your Lil Fella to your computer with a data-enabled USB-C cable (not included). A charge-only cable won’t work.</div></li>
+        <li><div class="stepbody">Choose your device model, then press <b>Update device</b>.
+          <div class="row" style="margin:12px 0 0;justify-content:flex-start">
+            <select id="model"><option value="lcd183" selected>LCD (38 × 44 × 19 mm)</option><option value="amoled18">AMOLED (48 × 44 × 13 mm)</option></select>
+            <button class="btn primary" id="installBtn">Update device</button>
+            <a class="btn ghost" href="https://github.com/SquishyPixelStudios/lilfella/releases/latest" target="_blank" rel="noopener">Link to GitHub page</a>
+          </div>
+          <p class="status" id="flashMsg" role="status" style="margin-top:8px;min-height:0"></p></div></li>
+        <li><div class="stepbody">A window opens listing the available ports. Select <b>USB JTAG/serial debug unit</b> (that’s your Lil Fella) and press <b>Connect</b>. Your COM number may differ. If you don’t see it, try another cable or unplug and replug the device.
+          <div style="margin-top:12px"><img src="instructions/img/update-port-picker.png" alt="The port list in Chrome with USB JTAG/serial debug unit highlighted" style="max-width:100%;width:420px;height:auto;border-radius:10px;border:1px solid var(--mute)"></div></div></li>
+        <li><div class="stepbody">Wait for it to finish, and keep the cable plugged in until it does. Your Lil Fella restarts on the new version, and your pet’s save is kept.</div></li>
       </ol>
-      <figure style="margin:0 0 18px"><img src="instructions/img/update-port-picker.png" alt="The port list in Chrome with USB JTAG/serial debug unit highlighted" style="max-width:100%;width:420px;height:auto;border-radius:10px;border:1px solid var(--mute)"><figcaption class="status" style="margin-top:6px;min-height:0">Pick “USB JTAG/serial debug unit”. Your COM number may differ. If you don’t see it, try another cable or unplug and replug the device.</figcaption></figure>
-      <div class="row" style="margin-top:0">
-        <select id="model"><option value="lcd183" selected>LCD (38 × 44 × 19 mm)</option><option value="amoled18">AMOLED (48 × 44 × 13 mm)</option></select>
-        <button class="btn primary" id="installBtn">Update device</button>
-        <a class="btn ghost" href="https://github.com/SquishyPixelStudios/lilfella/releases/latest" target="_blank" rel="noopener">Link to GitHub page</a>
-      </div>
-      <p class="status" id="flashMsg" role="status"></p>
       <p class="status"><span id="verLine"></span>Works in Chrome or Edge on desktop. The USB-C cable is not included and must be data-enabled: if the port doesn’t show up, try another cable (some only charge).</p>
       <div id="news" hidden><h3 id="newsTitle"></h3><ul id="newsList"></ul></div>
     </div>
