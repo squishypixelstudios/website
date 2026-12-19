@@ -83,7 +83,7 @@ button.go:disabled{opacity:.5}
     <details class="sup">
       <summary>Support ▾</summary>
       <div class="menu">
-        <a href="mailto:cs@squishypixelstudios.com"><b>Email us</b><span>cs@squishypixelstudios.com</span></a>
+        <a href="mailto:cs@squishypixelstudios.com"><b>Email</b><span>cs@squishypixelstudios.com</span></a>
         <a href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener"><b>Reddit</b><span>r/squishypixelstudios</span></a>
       </div>
     </details>
@@ -95,18 +95,18 @@ button.go:disabled{opacity:.5}
 
 <main>
 <h1>Game news</h1>
-<p class="lead">Get an email with news about our games and devices.</p>
+<p class="lead">Get an email with news about Squishy Pixel Studios games and devices.</p>
 
 <div class="card">
   <form id="signup">
     <fieldset>
       <legend>What would you like to hear about?</legend>
       <label class="pick"><input type="checkbox" name="game" id="pick-lf" value="Lil Fella" checked><span><b>Lil Fella</b></span></label>
-      <label class="pick"><input type="checkbox" name="game" id="pick-kk" value="Kitten Keeper" checked><span><b>Kitten Keeper</b>: our next portable pet project!</span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-kk" value="Kitten Keeper" checked><span><b>Kitten Keeper</b>: the next portable pet project!</span></label>
       <label class="pick"><input type="checkbox" name="game" id="pick-fvf" value="Future VS Fantasy" checked><span><b>Future VS Fantasy</b>: updates to the beta</span></label>
       <label class="pick"><input type="checkbox" name="game" id="pick-pc" value="Planet Cleaners" checked><span><b>Planet Cleaners</b></span></label>
       <label class="pick"><input type="checkbox" name="game" id="pick-rb" value="Project: ROUND BOI" checked><span><b>Project: ROUND BOI</b></span></label>
-      <label class="pick"><input type="checkbox" name="game" id="pick-more" value="All future games and devices" checked><span><b>All future games and devices</b>: whatever we make next</span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-more" value="All future games and devices" checked><span><b>All future games and devices</b>: whatever comes next</span></label>
     </fieldset>
     <div><label class="lab" for="email">Your email</label><input type="email" id="email" required autocomplete="email" placeholder="you@example.com"></div>
     <input type="text" id="honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -136,7 +136,7 @@ button.go:disabled{opacity:.5}
     if(!em)return;
     if(!games.length){msg.textContent='Pick at least one.';return}
     if(document.getElementById('honey').value)return;
-    if(!FORM||!EMAIL_ID||!GAMES_ID){msg.innerHTML='Sign-ups aren’t open here yet. Please email '+MAIL+' and tell us what you’d like to hear about.';return}
+    if(!FORM||!EMAIL_ID||!GAMES_ID){msg.innerHTML='Sign-ups aren’t open here yet. Please email '+MAIL+' and say what you’d like to hear about.';return}
     var body=new URLSearchParams();body.append(EMAIL_ID,em);games.forEach(function(g){body.append(GAMES_ID,g)});
     btn.disabled=true;msg.textContent='Sending…';
     var ac=new AbortController(),giveUp=setTimeout(function(){ac.abort()},20000);

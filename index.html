@@ -195,7 +195,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
     <span class="ph-label">Support</span>
     <button class="btn ghost" id="supBtn" data-menu="supMenu" aria-haspopup="true" aria-expanded="false">Support ▾</button>
     <div class="menu" id="supMenu">
-      <a class="item" href="mailto:cs@squishypixelstudios.com"><b>Email us</b><span>cs@squishypixelstudios.com</span></a>
+      <a class="item" href="mailto:cs@squishypixelstudios.com"><b>Email</b><span>cs@squishypixelstudios.com</span></a>
       <a class="item" href="https://www.reddit.com/r/squishypixelstudios/" target="_blank" rel="noopener"><b>Reddit</b><span>r/squishypixelstudios</span></a>
     </div>
   </div>
@@ -211,7 +211,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
       <a class="item" href="store/index.html"><b>Visit the store →</b></a>
       <!-- BACK-IN-STOCK SIGN-UP: sent in the background to our Google Form, which keeps each sign-up in its Responses and emails a notice to cs@squishypixelstudios.com (see the script at the bottom) -->
       <form class="notify" id="notify">
-        <label for="notifyEmail">Get an email when we have more in stock</label>
+        <label for="notifyEmail">Get an email when more is in stock</label>
         <select id="notifyModel" aria-label="Which model"><option value="">LCD or AMOLED</option><option value="LCD">LCD only</option><option value="AMOLED">AMOLED only</option></select>
         <div class="notify-row"><input type="email" id="notifyEmail" required autocomplete="email" placeholder="you@example.com"><input type="text" id="notifyHoney" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn primary" type="submit">Notify me</button></div>
         <p class="notify-msg" id="notifyMsg" role="status"></p>
@@ -339,7 +339,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
     if(document.getElementById('notifyHoney').value){clearTimeout(giveUp);btn.disabled=false;return}/* a bot filled the hidden box */
     fetch('https://docs.google.com/forms/d/e/1FAIpQLSeD6iTB5kHgQl9HymXMxfXJ5o1f-gp6E7TqPfV34-tHYmthDw/formResponse',{method:'POST',mode:'no-cors',signal:ac.signal,
       body:new URLSearchParams(model?{'entry.1929408605':em,'entry.502293257':model}:{'entry.1929408605':em})})
-      .then(function(){inp.value='';msg.textContent='Thanks! We’ll email you when we have more.'})
+      .then(function(){inp.value='';msg.textContent='Thanks! You’ll get an email when there is more.'})
       .catch(function(){msg.innerHTML='That didn’t go through. Please email <a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a> instead.'})
       .then(function(){clearTimeout(giveUp);btn.disabled=false})};
   /* The updater. It writes only the files listed in firmware/manifest-<model>.json, each at its own address, and never
@@ -364,7 +364,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
         if(!f.ok)throw new Error('The update couldn’t be downloaded. Check your internet connection and try again.');
         return {data:new Uint8Array(await f.arrayBuffer()),address:p.offset}}));
       var total=0;files.forEach(function(f){total+=f.data.length;
-        if(f.address<SAVE_TO&&f.address+f.data.length>SAVE_FROM)throw new Error('This update is put together wrongly and would overwrite your pet’s save, so it was not installed. Please let us know.')});
+        if(f.address<SAVE_TO&&f.address+f.data.length>SAVE_FROM)throw new Error('This update is put together wrongly and would overwrite your pet’s save, so it was not installed. Please report this.')});
       var m=await import('https://unpkg.com/esptool-js@0.7.1/bundle.js');
       say('Connecting to your Lil Fella…');
       transport=new m.Transport(port);
