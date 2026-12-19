@@ -272,9 +272,10 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
       <ol class="steps">
         <li>Connect your Lil Fella to your computer with a data-enabled USB-C cable (not included). A charge-only cable won’t work.</li>
         <li>Choose your device model below.</li>
-        <li>Press Update device and select the device’s port.</li>
+        <li>Press Update device. In the window that opens, select <b>USB JTAG/serial debug unit</b> (that’s your Lil Fella) and press Connect.</li>
         <li>Wait for it to finish, and keep the cable plugged in until it does. Your Lil Fella restarts on the new version, and your pet’s save is kept.</li>
       </ol>
+      <figure style="margin:0 0 18px"><img src="instructions/img/update-port-picker.png" alt="The port list in Chrome with USB JTAG/serial debug unit highlighted" style="max-width:100%;width:420px;height:auto;border-radius:10px;border:1px solid var(--mute)"><figcaption class="status" style="margin-top:6px;min-height:0">Pick “USB JTAG/serial debug unit”. Your COM number may differ. If you don’t see it, try another cable or unplug and replug the device.</figcaption></figure>
       <div class="row" style="margin-top:0">
         <select id="model"><option value="lcd183" selected>LCD (38 × 44 × 19 mm)</option><option value="amoled18">AMOLED (48 × 44 × 13 mm)</option></select>
         <button class="btn primary" id="installBtn">Update device</button>
