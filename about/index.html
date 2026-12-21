@@ -69,7 +69,7 @@ dialog img{display:block;max-width:min(96vw,1200px);max-height:94vh;width:auto;h
 dialog button{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:400 1.4rem/1 var(--body);cursor:pointer}
 @media(max-width:640px){dialog button{top:8px;right:8px}}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.games a{display:block;margin:0;text-decoration:none}
+.games>.card{display:block;margin:0;text-decoration:none}
 .games a:hover,.games a:focus-visible{border-color:var(--ink)}
 .games b{display:block;font-family:var(--pix);font-size:1rem;margin-bottom:4px}
 .games span{color:var(--mute);font-size:.95rem}
@@ -116,7 +116,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
 <h2>What Squishy Pixel Studios makes</h2>
 <div class="games">
   <a class="card" href="../index.html"><b>Lil Fella</b><span>A tiny pocket pet. Play it free in your browser, or on its own pocket-sized touchscreen device.</span></a>
-  <a class="card" href="../fvf/index.html"><b>Future vs. Fantasy <i>Beta</i></b><span>The next game, in beta. Play it in your browser.</span></a>
+  <div class="card"><b>Future vs. Fantasy</b><span>An upcoming game.</span></div>
 </div>
 
 <h2>Say hi</h2>
