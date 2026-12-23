@@ -117,9 +117,9 @@ button.go:disabled{opacity:.5}
       <legend>What would you like to hear about?</legend>
       <label class="pick"><input type="checkbox" name="game" id="pick-lf" value="Lil Fella" checked><span><b>Lil Fella</b></span></label>
       <label class="pick"><input type="checkbox" name="game" id="pick-kk" value="Kitten Keeper" checked><span><b>Kitten Keeper</b>: the next portable pet project!</span></label>
-      <label class="pick"><input type="checkbox" name="game" id="pick-fvf" value="Future VS Fantasy" checked><span><b>Future VS Fantasy</b></span></label>
-      <label class="pick"><input type="checkbox" name="game" id="pick-pc" value="Planet Cleaners" checked><span><b>Planet Cleaners</b> (name pending)</span></label>
-      <label class="pick"><input type="checkbox" name="game" id="pick-rb" value="Project: ROUND BOI" checked><span><b>Project: ROUND BOI</b></span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-fvf" value="Future VS Fantasy" checked><span><b>Future VS Fantasy</b>: 1v1 fighting game</span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-pc" value="Planet Cleaners" checked><span><b>Untitled Cleaning Game</b>: 3D cleaning game involving some strategy</span></label>
+      <label class="pick"><input type="checkbox" name="game" id="pick-rb" value="Project: ROUND BOI" checked><span><b>ROUND B.O.I.</b>: semi-portable remote control that includes minigames</span></label>
       <label class="pick"><input type="checkbox" name="game" id="pick-more" value="All future games and devices" checked><span><b>All future games and devices</b>: whatever comes next</span></label>
     </fieldset>
     <div><label class="lab" for="email">Your email</label><input type="email" id="email" required autocomplete="email" placeholder="you@example.com"></div>
@@ -137,7 +137,7 @@ button.go:disabled{opacity:.5}
 (function(){
   /* The "Game news" Google Form (its own form, not the back-in-stock one). Fill in all three from the form:
      until then the page asks people to email instead, so no sign-up is silently lost.
-     The checkbox options in the form must be spelled exactly like the values above. */
+     The checkbox options in the form must be spelled exactly like the values above (the hidden value="", not the text people see). */
   var FORM='https://docs.google.com/forms/d/e/1FAIpQLSfizhviolXI5TIA2aUVL_Qcq3FjGefql92ZS82t6te1hTmnWA/formResponse';
   var EMAIL_ID='entry.1634360613';
   var GAMES_ID='entry.510174388';
