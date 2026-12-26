@@ -296,6 +296,7 @@ details.q summary{cursor:pointer;font-weight:700}
   ];
   var SHIPPING='Flat $10 by UPS Ground. We ship to the United States only.',RETURNS='';
 
+  var SOLDOUT='AWAITING FOR INVENTORY TO ARRIVE';/* shown on a model that is not on sale; the same words are in ../index.html */
   var STOCK='https://lilfella-stock.bdamage.workers.dev/';
   var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeD6iTB5kHgQl9HymXMxfXJ5o1f-gp6E7TqPfV34-tHYmthDw/formResponse';/* "Lil Fella back in stock", same as the home page */
   var MAIL='<a href="mailto:cs@squishypixelstudios.com">cs@squishypixelstudios.com</a>';
@@ -309,7 +310,7 @@ details.q summary{cursor:pointer;font-weight:700}
   function draw(m,i,el){
     var on=onSale(m);
     el.innerHTML='<div class="shot"><img alt="'+m.alt+'" width="368" height="448" src="img/'+m.img+'"></div>'
-      +'<h2>'+m.name+'</h2>'+(on?(m.left?'<span class="tag">'+m.left+' in stock</span>':''):'<span class="tag">Sold out</span>')
+      +'<h2>'+m.name+'</h2>'+(on?(m.left?'<span class="tag">'+m.left+' in stock</span>':''):'<span class="tag">'+SOLDOUT+'</span>')
       +'<p>'+m.note+'</p>'+(m.price?'<p class="price">'+m.price+'</p>':'')
       +'<div class="buybox">'+(on?'<a class="go" href="'+m.buy+'">Buy '+m.name+'</a>'
       :'<form><label for="e'+i+'">Get an email when there is more</label><input type="email" id="e'+i+'" required autocomplete="email" placeholder="you@example.com"><input type="text" class="honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true"><button class="go" type="submit">Notify me</button><p role="status"></p></form>')+'</div>';
