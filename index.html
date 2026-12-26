@@ -384,7 +384,7 @@ body{position:relative;min-height:calc(100vh - env(safe-area-inset-top,0px) - en
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus(null)});
   if(location.hash==='#store')location.replace('store/index.html');/* old links to the store */
   /* how many are left, from Stripe by way of worker/stock.js; if it can't be reached, no counts are shown */
-  var SOLDOUT='AWAITING FOR INVENTORY TO ARRIVE';/* shown while nothing is on sale; the same words are in store/index.html */
+  var SOLDOUT='Awaiting inventory';/* shown while nothing is on sale; the same words are in store/index.html */
   fetch('https://lilfella-stock.bdamage.workers.dev/').then(function(r){return r.ok?r.json():{}}).then(function(n){
     document.querySelectorAll('[data-stock]').forEach(function(el){var c=n[el.dataset.stock];if(typeof c!=='number')return;el.textContent=c?c+' in stock':SOLDOUT;el.hidden=false});
     document.querySelectorAll('[data-buy]').forEach(function(a){if(n[a.dataset.buy]===0)a.href='store/index.html'});/* sold out: the store page has the sign-up */
