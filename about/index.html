@@ -58,10 +58,10 @@ p{max-width:68ch}
 .bio{padding:24px 26px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
 .bio p{margin:0;font-size:1.1rem}
 /* the sketches: every picture found in about/sketches/ (sketch-1, sketch-2, ...), in a grid */
-.sketches{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0}
+.sketches{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0}
 .sketches button{display:block;width:100%;padding:0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in}
 .sketches button:hover,.sketches button:focus-visible{border-color:var(--ink)}
-.sketches img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.sketches img{display:block;width:100%;aspect-ratio:740/504;object-fit:cover}
 .soon{color:var(--mute);font-family:var(--pix);font-size:.8rem}
 dialog{max-width:min(96vw,1200px);max-height:94vh;padding:0;border:0;border-radius:12px;background:var(--surface);overflow:visible}
 dialog::backdrop{background:rgba(0,0,0,.82)}
@@ -71,14 +71,14 @@ dialog button{position:absolute;top:-14px;right:-14px;width:36px;height:36px;bor
 .games{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .games>.card{display:block;margin:0;text-decoration:none}
 .games a:hover,.games a:focus-visible{border-color:var(--ink)}
-.games b{display:block;font-family:var(--pix);font-size:1rem;margin-bottom:4px}
+.games b{display:block;font-family:var(--pix);font-size:.94rem;margin-bottom:4px}
 .games span{color:var(--mute);font-size:.95rem}
 .games i{font-style:normal;font-family:var(--pix);font-size:.6rem;background:var(--chip);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .help{display:flex;gap:12px;flex-wrap:wrap}
 .help a{font-family:var(--pix);font-size:.8rem;text-decoration:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:11px 16px}
 .help a:hover{background:var(--chip)}
 footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text-align:center;color:var(--mute);font-size:.8rem}
-@media(max-width:640px){body{font-size:16px} .bio{padding:20px} .games{grid-template-columns:1fr} .sketches{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:640px){body{font-size:16px} .bio{padding:20px} .games{grid-template-columns:1fr} .sketches{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>
 <body>
@@ -108,6 +108,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
 </div>
 
 <h2 id="sketches">The sketches behind Lil Fella</h2>
+<p>A lot of these drawings did not make it into the final game.</p>
 <!-- SKETCHES: put the pictures in about/sketches/, named sketch-1, sketch-2, sketch-3 ... (numbers in order, no gaps).
      .jpg, .jpeg, .png or .webp all work. The page finds them itself: nothing here needs changing. -->
 <div class="sketches" id="sketchGrid"></div>
@@ -116,7 +117,10 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:22px 0 40px;text
 <h2>What Squishy Pixel Studios makes</h2>
 <div class="games">
   <a class="card" href="../index.html"><b>Lil Fella</b><span>A tiny pocket pet. Play it free in your browser, or on its own pocket-sized touchscreen device.</span></a>
-  <div class="card"><b>Future vs. Fantasy</b><span>An upcoming game.</span></div>
+  <div class="card"><b>Kitten Keeper <i>upcoming</i></b><span>The next portable pet project!</span></div>
+  <div class="card"><b>Future VS Fantasy <i>upcoming</i></b><span>1v1 fighting game.</span></div>
+  <div class="card"><b>Untitled Cleaning Game <i>upcoming</i></b><span>3D cleaning game involving some strategy.</span></div>
+  <div class="card"><b>ROUND B.O.I. <i>upcoming</i></b><span>Semi-portable remote control that includes minigames.</span></div>
 </div>
 
 <h2>Say hi</h2>
